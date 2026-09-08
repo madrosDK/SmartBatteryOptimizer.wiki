@@ -189,3 +189,8 @@ Die bereits konfigurierte **Hausverbrauch Leistung (W)** wird nicht nur für den
 **Sicherheitsaufschlag auf gelernte Verbrauchsprognose** erhöht die prognostizierte Last. Bei 10 % werden aus beispielsweise 12,0 kWh gelerntem Tagesverbrauch 13,2 kWh Planungswert.
 
 **Ziel-SoC nach dem nächsten PV-Tag** bestimmt, welchen Ladezustand der Speicher nach dem kommenden Solar-Tag erreichen können soll. Bei 100 % gibt das Modul nur so viel Energie zur Einspeisung frei, dass die erwartete PV-Erzeugung nach Abzug des zeitgleichen Eigenverbrauchs den Speicher voraussichtlich wieder vollständig laden kann.
+
+
+### Lernzeitraum PV-Auto-Faktor
+
+Legt fest, aus wie vielen zurückliegenden Tagen der automatische PV-Korrekturfaktor berechnet wird. Standard sind **30 Tage**. Ein größerer Wert glättet wechselnde Wetter- und Messbedingungen stärker; ein kleinerer Wert reagiert schneller auf Änderungen der Anlage. Der Zeitraum kann zwischen 1 und 90 Tagen eingestellt werden.

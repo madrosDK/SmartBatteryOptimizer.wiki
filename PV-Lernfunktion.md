@@ -25,7 +25,7 @@ Aktiviert die automatische Kalibrierung dieser PV-Fläche. Ohne Auto bleiben die
 
 ## Lernzeitraum PV-Flächenfaktor
 
-Bestimmt, wie weit zurück gültige Vergleichsdaten für die Berechnung des Auto-Faktors berücksichtigt werden.
+Bestimmt, wie weit zurück gültige Vergleichsdaten für die Berechnung des Auto-Faktors berücksichtigt werden. Standardmäßig werden **30 Tage** verwendet; der Zeitraum ist in der Konfiguration einstellbar.
 
 Ein längerer Zeitraum reagiert ruhiger, aber langsamer auf Veränderungen. Ein kürzerer Zeitraum reagiert schneller, kann aber stärker schwanken.
 
@@ -75,3 +75,10 @@ Dafür stehen folgende Einstellungen zur Verfügung:
 - **Vorzeichen invertieren**: aktivieren, wenn Einspeisung als negativer Wert geliefert wird.
 
 Bei 10.000 W Grenze und 500 W Toleranz wird ab **9.500 W** das Speichern neuer Auto-Faktor-Messpunkte pausiert. Der bisher gelernte Faktor bleibt unverändert. Im Status erscheint der Hinweis `Lernen pausiert – Einspeisebegrenzung aktiv`.
+
+
+## PV-Kalibrierung / Auto-Faktoren zurücksetzen
+
+Der gleichnamige Button löscht die gespeicherten Kalibrier-Messpunkte und Auto-Faktoren aller PV-Flächen. Danach startet jede aktivierte Auto-Kalibrierung wieder mit **1,000** und baut den Faktor aus neuen Messwerten über den eingestellten **Lernzeitraum PV-Auto-Faktor** neu auf.
+
+Das Zurücksetzen betrifft **nicht** das gelernte Verbraucherlastprofil und **nicht** den Nachtverbrauch. Bei Flächen mit unbekannter Ausrichtung werden allerdings auch die dafür gespeicherten gültigen PV-Lerntage gelöscht. Die automatische Einspeisung bleibt dann wieder gesperrt, bis die konfigurierte Zahl gültiger Lerntage erreicht ist.
