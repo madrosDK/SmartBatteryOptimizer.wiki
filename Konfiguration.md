@@ -176,3 +176,16 @@ Berechnet den erwarteten Nachtverbrauch erneut aus vorhandenen Archivdaten, ohne
 
 ### Einspeisung sofort stoppen
 Beendet die vom Modul gesteuerte Einspeisung unmittelbar. Diese Funktion ist als manuelle Sicherheits-/Stop-Funktion vorgesehen.
+
+
+## Lernendes Verbrauchsprofil
+
+Die bereits konfigurierte **Hausverbrauch Leistung (W)** wird nicht nur für den Nachtverbrauch verwendet, sondern kann zusätzlich als Stundenprofil gelernt werden.
+
+**Verbraucherlasten als Stundenprofil aus dem Archiv lernen** aktiviert diese Funktion. Das Modul wertet die letzten konfigurierten Lerntage aus und bildet für jede Stunde des Tages einen typischen Energieverbrauch. Neuere Tage werden höher gewichtet. Außerdem werden Werktage und Wochenenden beim Prognosetag berücksichtigt.
+
+**Ersatzwert Tagesverbrauch** wird nur verwendet, solange nicht genügend verwertbare Archivtage vorhanden sind.
+
+**Sicherheitsaufschlag auf gelernte Verbrauchsprognose** erhöht die prognostizierte Last. Bei 10 % werden aus beispielsweise 12,0 kWh gelerntem Tagesverbrauch 13,2 kWh Planungswert.
+
+**Ziel-SoC nach dem nächsten PV-Tag** bestimmt, welchen Ladezustand der Speicher nach dem kommenden Solar-Tag erreichen können soll. Bei 100 % gibt das Modul nur so viel Energie zur Einspeisung frei, dass die erwartete PV-Erzeugung nach Abzug des zeitgleichen Eigenverbrauchs den Speicher voraussichtlich wieder vollständig laden kann.

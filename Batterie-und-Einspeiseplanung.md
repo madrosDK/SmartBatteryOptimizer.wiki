@@ -69,3 +69,16 @@ Seit Version 1.2.7 wird die Batterie in Viertelstunden geplant. Ein Stundenpreis
 - Preisdiagramm als reine Stunden-Balkengrafik; die Stundenwerte werden als Mittel aus den echten 15-Minuten-Werten berechnet. Die Optimierung bleibt 15-minütig.
 - Bei fehlendem oder fehlerhaftem Highcharts wird automatisch die Fallback-Grafik eingeblendet.
 - Der Einspeiseplan ist über „Einspeiseplan anzeigen / ausblenden“ auf- und zuklappbar.
+
+
+## Eigenverbrauch und Ziel-SoC
+
+Ab Version 1.4.0 wird die Speicherreserve nicht mehr nur aus dem Nachtverbrauch und der PV-Gesamtprognose bestimmt. Das gelernte Stundenprofil des Hausverbrauchs wird mit der stündlichen PV-Prognose verrechnet.
+
+Für jede PV-Stunde gilt vereinfacht:
+
+`nutzbarer PV-Überschuss = max(0, PV-Erzeugung - erwarteter Hausverbrauch)`
+
+Aus der Summe dieser Überschüsse wird berechnet, wie weit der Speicher am Morgen entladen sein darf, damit der konfigurierte Ziel-SoC am Ende des nächsten PV-Tages voraussichtlich wieder erreicht wird.
+
+Dadurch wird bei einer hohen PV-Prognose nicht mehr automatisch angenommen, dass die gesamte erzeugte Energie zum Batterieladen zur Verfügung steht. Laufende Verbraucher werden zuerst berücksichtigt.

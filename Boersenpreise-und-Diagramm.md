@@ -83,3 +83,10 @@ Das Diagramm verwendet wieder ausschließlich die bewährte Highcharts-Balkendar
 ## Darstellung ab Version 1.3.4
 
 Die Highcharts-Ausgabe verwendet wieder den bewährten einfachen Balkenaufbau aus Version 1.2.0. Es gibt keine überlagerte Linienserie. Die Marktdaten bleiben 15-minütig; für jeden Stundenbalken wird der arithmetische Mittelwert aus den vier Viertelstundenwerten berechnet. Die eigentliche Optimierung und Batteriesteuerung arbeiten weiterhin im 15-Minuten-Raster.
+
+
+## Rollierendes 24-Stunden-Fenster
+
+Das Diagramm zeigt ab Version 1.4.0 immer ein 24-Stunden-Zeitfenster ab der aktuellen Stunde. Ein Balken entspricht dem arithmetischen Mittel der verfügbaren vier 15-Minuten-Preise der jeweiligen Stunde.
+
+Die smartENERGY-API veröffentlicht die Preise des Folgetages erst ab etwa 17:00 Uhr. Vor diesem Zeitpunkt können die späteren Stunden des rollierenden 24-Stunden-Fensters daher noch keine echten Day-Ahead-Werte enthalten. Diese Stunden werden bewusst leer dargestellt und beim nächsten Abruf automatisch ergänzt; es werden keine Preise geschätzt oder erfunden.
