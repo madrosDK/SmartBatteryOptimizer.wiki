@@ -64,3 +64,9 @@ Diagramm und Preistabelle zeigen rollierend die **nächsten 24 Stunden**, soweit
 ## Viertelstundenanzeige
 
 Das Preisdiagramm zeigt die nächsten 24 Stunden im 15-Minuten-Raster. Bei Stundenpreisen haben jeweils vier aufeinanderfolgende Balken denselben Preis. Bei einer Datenquelle mit echten Viertelstundenpreisen können alle vier Werte unterschiedlich sein. Das Diagramm ist horizontal scrollbar, damit Preisbeschriftung und Tahoma-Schrift auch bei bis zu 96 Viertelstunden lesbar bleiben.
+
+
+## Änderungen v1.3.1
+- Highcharts-Diagramm robust auf direkte Zeitstempel umgestellt: Stundenmittel als Balken, echte 15-Minuten-Werte als Linie.
+- Bei fehlendem oder fehlerhaftem Highcharts wird automatisch die Fallback-Grafik eingeblendet.
+- Der Einspeiseplan ist über „Einspeiseplan anzeigen / ausblenden“ auf- und zuklappbar.

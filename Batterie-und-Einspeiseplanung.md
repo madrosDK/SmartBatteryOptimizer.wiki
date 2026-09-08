@@ -63,3 +63,9 @@ Zum Entladen schreibt das Modul `32000 + gewünschte Leistung in W` in Active Po
 ## 15-Minuten-Planungsraster
 
 Seit Version 1.2.7 wird die Batterie in Viertelstunden geplant. Ein Stundenpreis wird in vier identische 15-Minuten-Intervalle zerlegt. Sind echte 15-Minuten-Preise vorhanden, bleiben diese Intervalle unverändert. Die Energiemenge je Intervall wird aus der verbleibenden Intervallzeit und der maximalen Entladeleistung berechnet. Dadurch kann die Batterie gezielter nur in den benötigten Viertelstunden entladen werden.
+
+
+## Änderungen v1.3.1
+- Highcharts-Diagramm robust auf direkte Zeitstempel umgestellt: Stundenmittel als Balken, echte 15-Minuten-Werte als Linie.
+- Bei fehlendem oder fehlerhaftem Highcharts wird automatisch die Fallback-Grafik eingeblendet.
+- Der Einspeiseplan ist über „Einspeiseplan anzeigen / ausblenden“ auf- und zuklappbar.
