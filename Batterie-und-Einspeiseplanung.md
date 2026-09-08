@@ -37,3 +37,24 @@ Eine gute PV-Prognose erlaubt eher, am Vorabend mehr Batterieenergie zu verkaufe
 ## Mindest-Einspeisepreis
 
 Unterhalb dieses effektiven Preises wird kein Einspeisefenster gewählt, selbst wenn es zu den teuersten Stunden des Tages gehört.
+
+
+## PV-Abregelung vermeiden
+
+Ab Version 1.2.6 plant SmartBatteryOptimizer zusätzlich Speicherfreihaltung ein. Ziel ist, vor einer starken PV-Phase genügend freie Batteriekapazität bereitzustellen, damit die Batterie nicht frühzeitig voll wird und PV-Leistung unnötig abgeregelt werden muss. Die benötigte Energiemenge wird aus aktuellem SoC, erwartetem Nachtverbrauch, Batteriekapazität, PV-Prognose, dem Ziel-SoC und dem konfigurierten PV-Speicheranteil ermittelt.
+
+Normale Einspeisefenster werden weiterhin nach dem höchsten Einspeisetarif gewählt. Reichen diese Fenster nicht aus, um den berechneten Speicherplatz zu schaffen, wählt das Modul zusätzliche Intervalle nach Preisreihenfolge. Dafür gilt der separate Wert **Mindestpreis bei notwendiger Speicherfreihaltung**. Ein sehr niedriger Wert bedeutet, dass die Vermeidung der PV-Abregelung Vorrang erhält. Im Diagramm sind solche Intervalle gelb markiert; grün kennzeichnet normale Preisoptimierung.
+
+## AlphaESS über Modbus Dispatch
+
+Für AlphaESS kann unter **Batteriesteuerung** die Option **AlphaESS Dispatch über Modbus-Variablen** gewählt werden. Im vorhandenen IP-Symcon-Modbus-TCP-Modul sind folgende schreibbare Adressen anzulegen:
+
+| Funktion | Adresse | Datentyp | Schreiben |
+|---|---:|---|---|
+| Dispatch Start | 2176 | UINT16 | FC06 |
+| Dispatch Active Power | 2177 | INT32 | FC16 |
+| Dispatch Mode | 2181 | UINT16 | FC06 |
+| Dispatch SoC | 2182 | UINT16 | FC06 |
+| Dispatch Time | 2183 | UINT32 | FC16 |
+
+Zum Entladen schreibt das Modul `32000 + gewünschte Leistung in W` in Active Power, verwendet Dispatch Mode 2 und setzt den Ziel-SoC auf den konfigurierten Mindest-SoC. Dispatch Time wird auf die verbleibende Dauer des aktuellen Einspeisefensters gesetzt. Zum Beenden wird Dispatch Start auf 0 gesetzt.
