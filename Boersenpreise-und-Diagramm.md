@@ -67,10 +67,14 @@ Das Preisdiagramm zeigt die nächsten 24 Stunden im 15-Minuten-Raster. Bei Stund
 
 
 ## Änderungen v1.3.1
-- Highcharts-Diagramm robust auf direkte Zeitstempel umgestellt: Stundenmittel als Balken, echte 15-Minuten-Werte als Linie.
+- Preisdiagramm als reine Stunden-Balkengrafik; die Stundenwerte werden als Mittel aus den echten 15-Minuten-Werten berechnet. Die Optimierung bleibt 15-minütig.
 - Bei fehlendem oder fehlerhaftem Highcharts wird automatisch die Fallback-Grafik eingeblendet.
 - Der Einspeiseplan ist über „Einspeiseplan anzeigen / ausblenden“ auf- und zuklappbar.
 
 
 ## Darstellung ab Version 1.3.2
 Das Preisdiagramm wird als vollständiges HTML-Dokument ausgegeben. Dadurch funktioniert die lokale Highcharts-Einbindung in IP-Symcon/IPSView zuverlässig. Stundenmittel werden als Balken dargestellt; die echten 15-Minuten-Werte liegen als Linie darüber. Falls Highcharts nicht geladen oder initialisiert werden kann, wird automatisch die HTML/CSS-Fallback-Grafik angezeigt.
+
+## Darstellung ab Version 1.3.3
+
+Das Diagramm verwendet wieder ausschließlich die bewährte Highcharts-Balkendarstellung. Je Stunde werden die vier echten EPEX-15-Minuten-Werte gemittelt und als ein Stundenbalken dargestellt. Der Mittelwert in ct/kWh steht direkt über dem Balken. Eine zusätzliche Linienserie wird nicht mehr verwendet. Die interne Optimierung, Einspeiseplanung und AlphaESS-Steuerung bleiben unverändert im 15-Minuten-Raster.
