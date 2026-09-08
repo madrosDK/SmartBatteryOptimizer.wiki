@@ -44,7 +44,14 @@ Beispiel: 20 kWp gesamt, davon 12 kWp Süd und 8 kWp West → zwei Zeilen mit 12
 Aktivieren, wenn Azimut und Neigung bekannt sind. Deaktivieren, wenn diese Daten nicht bekannt sind. Bei unbekannter Ausrichtung bleibt die Einspeiseautomatik während der Lernphase gesperrt.
 
 ### Azimut
-Kompassrichtung der Modulfläche: `0° = Nord`, `90° = Ost`, `180° = Süd`, `270° = West`. Südwest wäre z. B. etwa 225°.
+Ausrichtung der Modulfläche im Bereich **-180° bis +180°**. Die Eingabe entspricht direkt der verwendeten Prognose-Konvention:
+
+- `0° = Süd`
+- `-90° = Ost`
+- `+90° = West`
+- `-180°` bzw. `+180° = Nord`
+
+Beispiele: Südost etwa `-45°`, Südwest etwa `+45°`. Bei bekannter Ausrichtung sollte der Wert möglichst genau eingetragen werden.
 
 ### Neigung
 Winkel der Module gegenüber der Horizontalen: `0° = flach/waagrecht`, `90° = senkrecht`.
@@ -114,6 +121,8 @@ Prozentuale zusätzliche Reserve auf den gelernten Nachtverbrauch. Beispiel: 4,0
 Filtert ungewöhnliche Nächte heraus, damit z. B. eine einmalige große Nachtlast den typischen Verbrauch nicht stark verfälscht. Der Median dient als robuste Vergleichsbasis.
 
 ## Börsenpreis & Optimierung
+
+Die HTML-Übersicht enthält zusätzlich ein Highcharts-Balkendiagramm der Börsenpreise. Jeder Preiszeitraum wird als eigener Balken dargestellt. Negative Preise liegen unter der Nulllinie. Für die Batterieeinspeisung ausgewählte Intervalle werden hervorgehoben. Weitere Details: [[Boersenpreise-und-Diagramm]].
 
 ### Preisquelle
 Legt fest, woher die Börsenpreise kommen. `aWATTar Österreich / EPEX Spot` nutzt die integrierte Quelle. `JSON-Variable` ist für eine eigene Preisquelle vorgesehen.

@@ -8,5 +8,6 @@ SmartBatteryOptimizer optimiert die Batterieeinspeisung anhand von Börsenpreise
 - [[PV-Prognose-und-Korrekturfaktoren]] – wie die PV-Prognose berechnet und korrigiert wird
 - [[PV-Lernfunktion]] – automatische Kalibrierung mit String-/MPPT-Leistungen
 - [[Batterie-und-Einspeiseplanung]] – Reserve, verfügbare Energie und Preisfenster
+- [[Boersenpreise-und-Diagramm]] – Balkendiagramm der Börsenpreise und markierte Einspeisefenster
 
 > Empfehlung: Die automatische Einspeisung erst aktivieren, wenn PV-Prognose, Nachtverbrauch und Batterie-Steuerung geprüft wurden.

@@ -2,7 +2,7 @@
 
 ## Was wird überhaupt prognostiziert?
 
-Für jede eingetragene PV-Fläche berechnet SmartBatteryOptimizer aus Standort, installierter Leistung, Azimut und Neigung eine stündliche erwartete PV-Leistung. Die Flächen werden anschließend zur Prognose der Gesamtanlage addiert.
+Für jede eingetragene PV-Fläche berechnet SmartBatteryOptimizer aus Standort, installierter Leistung, Azimut und Neigung eine stündliche erwartete PV-Leistung. Der Azimut wird direkt als `-180° bis +180°` eingegeben: `0° = Süd`, `-90° = Ost`, `+90° = West`, `±180° = Nord`. Die Flächen werden anschließend zur Prognose der Gesamtanlage addiert.
 
 Die Rohprognose ist eine theoretische Erwartung. Eine reale Anlage erreicht diese Leistung nicht immer, z. B. durch Wechselrichterverluste, Kabelverluste, Temperatur, Verschattung, Verschmutzung, Modulalterung oder weil die tatsächliche Anlagenleistung von der eingetragenen Nennleistung abweicht.
 
