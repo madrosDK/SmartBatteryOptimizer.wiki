@@ -54,3 +54,8 @@ Im Highcharts-Diagramm werden alle Beschriftungen in **Tahoma** und **weiß** da
 Das Modul verändert seinen eigenen Installationsordner nicht mehr. Eine vorhandene Highcharts-Datei wird ausschließlich gelesen. Optional kann `highcharts.js` im Repository unter `libs/highcharts/highcharts.js` liegen. Ist sie dort nicht vorhanden, wird die übliche IP-Symcon-Installation unter `<Kernelverzeichnis>/highcharts/highcharts.js` verwendet. Ist auch dort keine Datei verfügbar, wird automatisch die integrierte HTML/CSS-Balkengrafik angezeigt.
 
 Dadurch erzeugt das Modul beim Anwenden keine lokalen Änderungen mehr, die spätere Aktualisierungen im Module Control blockieren könnten.
+
+
+## Anzeigehorizont ab Version 1.2.5
+
+Diagramm und Preistabelle zeigen rollierend die **nächsten 24 Stunden**, soweit dafür bereits Börsendaten vorhanden sind. Die Einspeiseoptimierung selbst plant weiterhin nur bis zum Beginn der nächsten PV-Phase. Deshalb können nach diesem Zeitpunkt weitere blaue oder rote Preisbalken sichtbar sein, ohne dass sie bereits für eine Einspeisung ausgewählt werden.
