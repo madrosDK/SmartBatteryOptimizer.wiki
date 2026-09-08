@@ -122,22 +122,26 @@ Filtert ungewöhnliche Nächte heraus, damit z. B. eine einmalige große Nachtla
 
 ## Börsenpreis & Optimierung
 
-Die HTML-Übersicht enthält zusätzlich ein Highcharts-Balkendiagramm der Börsenpreise. Jeder Preiszeitraum wird als eigener Balken dargestellt. Negative Preise liegen unter der Nulllinie. Für die Batterieeinspeisung ausgewählte Intervalle werden hervorgehoben. Weitere Details: [[Boersenpreise-und-Diagramm]].
+Die eigene HTMLBox `Börsenpreis Diagramm` zeigt die effektive Einspeisevergütung. Jeder Preiszeitraum wird als eigener Balken dargestellt. Negative Vergütungen liegen unter der Nulllinie. Für die Batterieeinspeisung ausgewählte Intervalle werden hervorgehoben. Weitere Details: [[Boersenpreise-und-Diagramm]].
 
-### Preisquelle
-Legt fest, woher die Börsenpreise kommen. `aWATTar Österreich / EPEX Spot` nutzt die integrierte Quelle. `JSON-Variable` ist für eine eigene Preisquelle vorgesehen.
+### Marktdatenquelle
+Standard ist **EPEX SPOT AT (integriert)**. Das Modul verwendet die österreichischen Day-Ahead-Stundenpreise der EPEX-SPOT-Preiszone AT. Technisch werden diese Marktdaten über den öffentlich verfügbaren aWATTar-Datenfeed abgerufen; für die Optimierung werden sie als EPEX-SPOT-AT-Marktpreise behandelt. Alternativ kann eine eigene JSON-Variable verwendet werden.
+
+### Einspeisetarif / Anbieter
+Legt fest, wie aus dem EPEX-SPOT-AT-Marktpreis die für die Batterieoptimierung relevante Einspeisevergütung berechnet wird.
+
+- **KELAG Sonnenplus Smart:** verwendet den EPEX-SPOT-AT-Stundenpreis 1:1 als Vergütung.
+- **EPEX SPOT AT – Marktpreis 1:1:** reine Börsenpreis-Variante ohne Anbieteraufschlag oder Abschlag.
+- **aWATTar SUNNY Spot 60min:** berechnet `EPEX-Preis - 19 % × |EPEX-Preis|`. Dadurch wird ein positiver Preis niedriger und ein negativer Preis noch negativer.
+- **Benutzerdefiniert:** verwendet die darunter eingestellten positiven/negativen Faktoren und den festen Auf-/Abschlag. Damit können weitere Anbieter ohne Programmänderung abgebildet werden, solange deren Tarifformel entsprechend aufgebaut ist.
+
+Die Anbieter-Auswahl ist bewusst getrennt von der Marktdatenquelle. Dadurch können später weitere Einspeisetarife ergänzt werden, ohne die EPEX-SPOT-Abfrage neu aufzubauen.
 
 ### JSON-Preisvariable
-Nur bei eigener JSON-Preisquelle relevant. Hier die IP-Symcon-Variable auswählen, welche die Preisdaten im erwarteten JSON-Format enthält.
+Nur bei eigener JSON-Preisquelle relevant. `priceCt` ist der effektive Einspeisepreis in ct/kWh. Optional kann zusätzlich `marketCt` für den zugrunde liegenden Marktpreis mitgegeben werden.
 
-### Faktor bei positivem Marktpreis
-Multiplikator für positive Börsenpreise, um den tatsächlich vergüteten Tarif abzubilden. Beispiel: Marktpreis 10 ct/kWh und Faktor 0,80 → 8 ct/kWh vor fixer Tarifanpassung.
-
-### Faktor bei negativem Marktpreis
-Separater Multiplikator für negative Börsenpreise, weil manche Tarife negative Preise anders behandeln als positive.
-
-### Fixe Tarifanpassung
-Fester Auf- oder Abschlag in ct/kWh nach der Multiplikation. Beispiel: `-1,5` zieht 1,5 ct/kWh vom berechneten Tarif ab.
+### Benutzerdefinierte Faktoren
+Diese drei Einstellungen werden nur beim Anbieter **Benutzerdefiniert** verwendet. Positive und negative Marktpreise können getrennt multipliziert und anschließend um einen festen Wert in ct/kWh korrigiert werden.
 
 ### Mindest-Einspeisepreis
 Unterhalb dieses **effektiven** Einspeisepreises plant das Modul keine Batterieeinspeisung. So kann verhindert werden, dass Speicherzyklen für wirtschaftlich uninteressante Preise genutzt werden.

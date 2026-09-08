@@ -1,36 +1,32 @@
-# Börsenpreise und Highcharts-Diagramm
+# EPEX-SPOT-Preise und Einspeisevergütung
 
 ## Zweck
 
-Die Börsenpreise werden in der HTML-Übersicht zusätzlich als Balkendiagramm dargestellt. Damit ist sofort sichtbar, zu welchen Zeiten hohe, niedrige oder negative Börsenpreise auftreten und welche Intervalle der Optimierer für die Batterieeinspeisung ausgewählt hat.
+Das Diagramm zeigt die für die Optimierung maßgebliche **Einspeisevergütung**. Grundlage sind standardmäßig die Day-Ahead-Stundenpreise der Preiszone **EPEX SPOT AT**. Der gewählte Einspeisetarif/Anbieter bestimmt anschließend, wie aus dem Marktpreis die tatsächliche Vergütung berechnet wird.
 
-## Darstellung
+## Anbieter-Auswahl
 
-Jeder von der Preisquelle gelieferte Zeitraum erhält einen eigenen Balken. Bei stündlichen Preisen ist das ein Balken pro Stunde; liefert eine eigene JSON-Quelle 15-Minuten-Intervalle, werden entsprechend 15-Minuten-Balken dargestellt.
+Aktuell stehen **KELAG Sonnenplus Smart**, **EPEX SPOT AT 1:1**, **aWATTar SUNNY Spot 60min** und **Benutzerdefiniert** zur Auswahl. Die Struktur ist so aufgebaut, dass weitere Anbieter später als zusätzliche Tarifformeln ergänzt werden können.
+
+KELAG Sonnenplus Smart verwendet den EPEX-SPOT-AT-Stundenpreis als Basis der Vergütung. aWATTar SUNNY Spot 60min zieht 19 % des absoluten Marktpreises ab. Die benutzerdefinierte Variante verwendet getrennte Faktoren für positive und negative Preise plus einen festen Auf-/Abschlag.
+
+## Diagramm
+
+Jeder Preiszeitraum erhält einen eigenen Balken. Der Balken stellt ab Version 1.2.4 den **effektiven Einspeisepreis** dar, also genau den Wert, mit dem der Optimierer rechnet. Direkt über jedem Balken steht der Preis in ct/kWh. Im Tooltip werden zusätzlich der reine EPEX-SPOT-Marktpreis und die berechnete Einspeisevergütung angezeigt.
 
 - **Blau:** normales Preisintervall
 - **Grün:** vom Optimierer für Batterieeinspeisung ausgewähltes Intervall
-- **Rot:** negativer Börsenpreis
+- **Rot:** negative Einspeisevergütung
 
-Die Nulllinie ist sichtbar. Zusätzlich wird der konfigurierte **Mindest-Einspeisepreis** als gestrichelte Referenzlinie angezeigt.
+Die Nulllinie ist sichtbar. Der konfigurierte Mindest-Einspeisepreis wird als Referenzlinie dargestellt.
 
-## Tooltip
+## Datenverfügbarkeit
 
-Beim Zeigen auf einen Balken werden Börsenpreis und der nach deinen Tarifparametern berechnete effektive Einspeisetarif angezeigt. Bei einem geplanten Einspeisefenster werden zusätzlich geplante Leistung und Energie eingeblendet.
-
-## Börsenpreis und berechneter Tarif
-
-Der Balken selbst stellt den **reinen Börsenpreis** dar. Für die Optimierungsentscheidung verwendet das Modul weiterhin den daraus berechneten Tarif:
-
-`Börsenpreis × Preisfaktor + fixe Tarifanpassung`
-
-Dadurch bleibt im Diagramm sichtbar, was tatsächlich an der Börse passiert, während der Tooltip zusätzlich zeigt, welcher Preis für deine konkrete Einspeiseentscheidung verwendet wird.
+Die Day-Ahead-Preise für den Folgetag stehen üblicherweise am Vortag nach Abschluss der Auktion zur Verfügung. Für die integrierte AT-Abfrage nutzt das Modul den aWATTar-Datenfeed als technische Schnittstelle für die EPEX-SPOT-AT-Marktdaten.
 
 ## Highcharts lokal
 
-Das Modul lädt Highcharts nicht von einem externen CDN. Beim Anwenden der Instanz versucht es zuerst, die vorhandene IP-Symcon-Datei `highcharts/highcharts.js` in den Modulordner `SmartBatteryOptimizer/highcharts/highcharts.js` zu kopieren. Danach wird diese lokale Datei direkt in die HTML-Ausgabe eingebettet.
-
-Falls die lokale Kopie nicht vorhanden ist, wird die Highcharts-Datei aus dem IP-Symcon-Kernelverzeichnis verwendet. Dadurch bleibt die Anzeige auch ohne Internetzugriff funktionsfähig.
+Das Modul lädt Highcharts nicht von einem externen CDN. Eine vorhandene Highcharts-Datei wird ausschließlich gelesen. Das Modul verändert seinen Installationsordner nicht.
 
 
 ## Fallback ohne Highcharts
@@ -50,7 +46,7 @@ Die Darstellung wird auf drei HTMLBox-Variablen verteilt:
 - **Börsenpreis Diagramm** – ausschließlich das Highcharts-Preisdiagramm bzw. die HTML/CSS-Fallback-Grafik.
 - **Einspeiseplan** – Preistabelle, geplante Leistung/Energie sowie PV-Flächen und Kalibrierinformationen.
 
-Im Highcharts-Diagramm werden alle Beschriftungen in **Tahoma** und **weiß** dargestellt. Zusätzlich steht der jeweilige Börsenpreis in **ct** direkt über dem Balken.
+Im Highcharts-Diagramm werden alle Beschriftungen in **Tahoma** und **weiß** dargestellt. Zusätzlich steht die jeweilige effektive Einspeisevergütung in **ct** direkt über dem Balken.
 
 
 ## Highcharts-Verfügbarkeit ab Version 1.2.3
