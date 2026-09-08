@@ -78,3 +78,8 @@ Das Preisdiagramm wird als vollständiges HTML-Dokument ausgegeben. Dadurch funk
 ## Darstellung ab Version 1.3.3
 
 Das Diagramm verwendet wieder ausschließlich die bewährte Highcharts-Balkendarstellung. Je Stunde werden die vier echten EPEX-15-Minuten-Werte gemittelt und als ein Stundenbalken dargestellt. Der Mittelwert in ct/kWh steht direkt über dem Balken. Eine zusätzliche Linienserie wird nicht mehr verwendet. Die interne Optimierung, Einspeiseplanung und AlphaESS-Steuerung bleiben unverändert im 15-Minuten-Raster.
+
+
+## Darstellung ab Version 1.3.4
+
+Die Highcharts-Ausgabe verwendet wieder den bewährten einfachen Balkenaufbau aus Version 1.2.0. Es gibt keine überlagerte Linienserie. Die Marktdaten bleiben 15-minütig; für jeden Stundenbalken wird der arithmetische Mittelwert aus den vier Viertelstundenwerten berechnet. Die eigentliche Optimierung und Batteriesteuerung arbeiten weiterhin im 15-Minuten-Raster.
