@@ -79,7 +79,7 @@ Ladezustand, der durch gezielte Börseneinspeisung nicht unterschritten werden s
 ### Max. Einspeise-/Entladeleistung
 Maximale geplante Batterieentladeleistung in Watt. Muss zur zulässigen Leistung von Batterie und Wechselrichter passen.
 
-### Variable Einspeisung EIN/AUS
+### Einspeiseautomatik (Schalter in der Instanz)
 IP-Symcon-Variable/Aktion, über die die externe Batterieeinspeisung freigegeben bzw. beendet wird. Vor Aktivierung der Automatik unbedingt manuell prüfen, welche Werte dein Batteriesystem erwartet.
 
 ### Sollleistung Entladung (optional)
@@ -125,7 +125,7 @@ Filtert ungewöhnliche Nächte heraus, damit z. B. eine einmalige große Nachtla
 Die eigene HTMLBox `Börsenpreis Diagramm` zeigt die effektive Einspeisevergütung. Jeder Preiszeitraum wird als eigener Balken dargestellt. Negative Vergütungen liegen unter der Nulllinie. Für die Batterieeinspeisung ausgewählte Intervalle werden hervorgehoben. Weitere Details: [[Boersenpreise-und-Diagramm]].
 
 ### Marktdatenquelle
-Standard ist **EPEX SPOT AT (integriert)**. Das Modul verwendet die österreichischen Day-Ahead-Stundenpreise der EPEX-SPOT-Preiszone AT. Technisch werden diese Marktdaten über den öffentlich verfügbaren aWATTar-Datenfeed abgerufen; für die Optimierung werden sie als EPEX-SPOT-AT-Marktpreise behandelt. Alternativ kann eine eigene JSON-Variable verwendet werden.
+Standard ist **EPEX SPOT AT 15 min (smartENERGY API)**. Das Modul ruft die echten österreichischen EPEX-SPOT-AT-Day-Ahead-Viertelstundenpreise über `https://apis.smartenergy.at/market/v1/price` ab. Die API liefert 15-Minuten-Werte in ct/kWh; laut smartENERGY inklusive 20 % USt. und ohne Grund-/Abwicklungsgebühr. Preise des Folgetags werden dort ab etwa 17:00 Uhr bereitgestellt. Alternativ kann eine eigene JSON-Variable verwendet werden.
 
 ### Einspeisetarif / Anbieter
 Legt fest, wie aus dem EPEX-SPOT-AT-Marktpreis die für die Batterieoptimierung relevante Einspeisevergütung berechnet wird.
@@ -160,7 +160,7 @@ Grenzwert in kWh für die oben genannte vollständige Einspeisesperre.
 
 ## Automatik
 
-### Automatische Einspeisung aktiv
+### Einspeiseautomatik
 Master-Schalter für echte Batterie-Steuerbefehle. Prognose und Plan können auch bei deaktivierter Automatik berechnet werden. **Zum Einrichten zunächst deaktiviert lassen.**
 
 ### Daten/Plan aktualisieren alle

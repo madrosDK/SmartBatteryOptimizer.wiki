@@ -22,7 +22,7 @@ Die Nulllinie ist sichtbar. Der konfigurierte Mindest-Einspeisepreis wird als Re
 
 ## Datenverfügbarkeit
 
-Die Day-Ahead-Preise für den Folgetag stehen üblicherweise am Vortag nach Abschluss der Auktion zur Verfügung. Für die integrierte AT-Abfrage nutzt das Modul den aWATTar-Datenfeed als technische Schnittstelle für die EPEX-SPOT-AT-Marktdaten.
+Die integrierte AT-Abfrage nutzt die kostenlose smartENERGY-API unter `https://apis.smartenergy.at/market/v1/price`. Sie liefert echte EPEX-SPOT-AT-Preise im 15-Minuten-Raster. Laut smartENERGY werden die Preise des Folgetags ab etwa 17:00 Uhr zusätzlich bereitgestellt.
 
 ## Highcharts lokal
 
