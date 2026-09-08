@@ -51,3 +51,10 @@ Die Darstellung wird auf drei HTMLBox-Variablen verteilt:
 - **Einspeiseplan** – Preistabelle, geplante Leistung/Energie sowie PV-Flächen und Kalibrierinformationen.
 
 Im Highcharts-Diagramm werden alle Beschriftungen in **Tahoma** und **weiß** dargestellt. Zusätzlich steht der jeweilige Börsenpreis in **ct** direkt über dem Balken.
+
+
+## Highcharts-Verfügbarkeit ab Version 1.2.3
+
+Das Modul verändert seinen eigenen Installationsordner nicht mehr. Eine vorhandene Highcharts-Datei wird ausschließlich gelesen. Optional kann `highcharts.js` im Repository unter `libs/highcharts/highcharts.js` liegen. Ist sie dort nicht vorhanden, wird die übliche IP-Symcon-Installation unter `<Kernelverzeichnis>/highcharts/highcharts.js` verwendet. Ist auch dort keine Datei verfügbar, wird automatisch die integrierte HTML/CSS-Balkengrafik angezeigt.
+
+Dadurch erzeugt das Modul beim Anwenden keine lokalen Änderungen mehr, die spätere Aktualisierungen im Module Control blockieren könnten.
