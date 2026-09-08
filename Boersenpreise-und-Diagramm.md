@@ -59,3 +59,8 @@ Dadurch erzeugt das Modul beim Anwenden keine lokalen Änderungen mehr, die spä
 ## Anzeigehorizont ab Version 1.2.5
 
 Diagramm und Preistabelle zeigen rollierend die **nächsten 24 Stunden**, soweit dafür bereits Börsendaten vorhanden sind. Die Einspeiseoptimierung selbst plant weiterhin nur bis zum Beginn der nächsten PV-Phase. Deshalb können nach diesem Zeitpunkt weitere blaue oder rote Preisbalken sichtbar sein, ohne dass sie bereits für eine Einspeisung ausgewählt werden.
+
+
+## Viertelstundenanzeige
+
+Das Preisdiagramm zeigt die nächsten 24 Stunden im 15-Minuten-Raster. Bei Stundenpreisen haben jeweils vier aufeinanderfolgende Balken denselben Preis. Bei einer Datenquelle mit echten Viertelstundenpreisen können alle vier Werte unterschiedlich sein. Das Diagramm ist horizontal scrollbar, damit Preisbeschriftung und Tahoma-Schrift auch bei bis zu 96 Viertelstunden lesbar bleiben.

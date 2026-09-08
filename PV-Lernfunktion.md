@@ -61,3 +61,17 @@ Bei unbekannter Ausrichtung wird die automatische Batterieeinspeisung erst nach 
 Ein gültiger Lerntag muss verwertbare PV-Messdaten liefern. 30 Kalendertage ohne brauchbare Messwerte reichen daher nicht automatisch aus.
 
 Während der Lernphase dürfen Prognose, Börsenpreisabruf und Planberechnung bereits laufen. Nur die automatische Einspeisung bleibt gesperrt.
+
+
+## Einspeisebegrenzung und Auto-Faktor
+
+Messpunkte während einer aktiven Einspeisebegrenzung dürfen nicht für den Auto-Faktor verwendet werden. Beispiel: Die PV könnte 14 kW liefern, die Anlage darf aber nur 10 kW ins Netz einspeisen. Wird die PV dadurch abgeregelt, würde ein Vergleich zwischen Prognose und Ist-Leistung sonst fälschlich einen zu kleinen Auto-Faktor ergeben.
+
+Dafür stehen folgende Einstellungen zur Verfügung:
+
+- **Netzeinspeisung für Kalibrier-Sperre**: aktuelle Wirkleistung am Netzanschlusspunkt.
+- **Einspeisegrenze**: z. B. 10.000 W.
+- **Toleranz unter Einspeisegrenze**: z. B. 500 W.
+- **Vorzeichen invertieren**: aktivieren, wenn Einspeisung als negativer Wert geliefert wird.
+
+Bei 10.000 W Grenze und 500 W Toleranz wird ab **9.500 W** das Speichern neuer Auto-Faktor-Messpunkte pausiert. Der bisher gelernte Faktor bleibt unverändert. Im Status erscheint der Hinweis `Lernen pausiert – Einspeisebegrenzung aktiv`.
