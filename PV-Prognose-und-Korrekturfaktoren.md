@@ -96,3 +96,7 @@ Wenn die Anlage noch nicht kalibriert ist:
 - Auto: aktivieren, wenn passende String-/MPPT-Leistungsvariablen vorhanden sind
 
 So vermeidest du, dieselbe Abweichung gleichzeitig über mehrere Faktoren manuell zu korrigieren.
+
+
+## PV-Prognose Diagramm
+Ab Version 1.4.3 gibt es eine eigene HTMLBox **PV-Prognose Diagramm**. Sie zeigt für den kommenden Kalendertag 24 Stunden als Balken. Die Balkenhöhe ist die prognostizierte mittlere Gesamtleistung aller aktiven PV-Flächen in kW. Über relevanten Balken steht der kW-Wert. Unter der Grafik werden die erwartete Tagesenergie in kWh und der Zeitpunkt angezeigt, ab dem die prognostizierte PV-Leistung die konfigurierte Morgenschwelle überschreitet.
