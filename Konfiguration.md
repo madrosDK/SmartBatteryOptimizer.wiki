@@ -127,36 +127,16 @@ Die eigene HTMLBox `Börsenpreis Diagramm` zeigt die effektive Einspeisevergütu
 ### Marktdatenquelle
 Standard ist **EPEX SPOT AT (smartENERGY)**. Das Modul ruft die echten österreichischen EPEX-SPOT-AT-Day-Ahead-Viertelstundenpreise über `https://apis.smartenergy.at/market/v1/price` ab. Die API liefert 15-Minuten-Werte in ct/kWh; laut smartENERGY inklusive 20 % USt. und ohne Grund-/Abwicklungsgebühr. Preise des Folgetags werden dort ab etwa 17:00 Uhr bereitgestellt. Alternativ kann eine eigene JSON-Variable verwendet werden.
 
-### Einspeisetarif / Anbieter
-Legt fest, wie aus dem EPEX-SPOT-AT-Marktpreis die für die Batterieoptimierung relevante Einspeisevergütung berechnet wird.
+### Preisquelle / Tarif
 
-- **KELAG Sonnenplus Smart:** verwendet den EPEX-SPOT-AT-Stundenpreis 1:1 als Vergütung.
-- **EPEX SPOT AT – Marktpreis 1:1:** reine Börsenpreis-Variante ohne Anbieteraufschlag oder Abschlag.
-- **aWATTar SUNNY Spot 60min:** berechnet `EPEX-Preis - 19 % × |EPEX-Preis|`. Dadurch wird ein positiver Preis niedriger und ein negativer Preis noch negativer.
-- **Benutzerdefiniert:** verwendet die darunter eingestellten positiven/negativen Faktoren und den festen Auf-/Abschlag. Damit können weitere Anbieter ohne Programmänderung abgebildet werden, solange deren Tarifformel entsprechend aufgebaut ist.
+Es gibt nur ein Auswahlfeld:
 
-Die Anbieter-Auswahl ist bewusst getrennt von der Marktdatenquelle. Dadurch können später weitere Einspeisetarife ergänzt werden, ohne die EPEX-SPOT-Abfrage neu aufzubauen.
+- **EPEX SPOT AT 60 min:** smartENERGY liefert die österreichischen EPEX-15-Minuten-Rohwerte. Das Modul bildet daraus je voller Stunde den arithmetischen Mittelwert und verwendet diesen EPEX-Stundenpreis 1:1.
+- **aWATTar SUNNY Spot 60min:** verwendet denselben EPEX-Stundenpreis und berechnet `EPEX - 19 % × |EPEX|`.
+- **Eigene JSON-Quelle:** übernimmt die in der ausgewählten JSON-Variable gelieferten `priceCt`-Werte direkt.
+- **Benutzerdefiniert (Faktoren unten):** verwendet den EPEX-60-Minuten-Preis und wendet den Faktor für positive bzw. negative Preise sowie den festen Auf-/Abschlag an.
 
-### JSON-Preisvariable
-Nur bei eigener JSON-Preisquelle relevant. `priceCt` ist der effektive Einspeisepreis in ct/kWh. Optional kann zusätzlich `marketCt` für den zugrunde liegenden Marktpreis mitgegeben werden.
-
-### Benutzerdefinierte Faktoren
-Diese drei Einstellungen werden nur beim Anbieter **Benutzerdefiniert** verwendet. Positive und negative Marktpreise können getrennt multipliziert und anschließend um einen festen Wert in ct/kWh korrigiert werden.
-
-### Mindest-Einspeisepreis
-Unterhalb dieses **effektiven** Einspeisepreises plant das Modul keine Batterieeinspeisung. So kann verhindert werden, dass Speicherzyklen für wirtschaftlich uninteressante Preise genutzt werden.
-
-### Min. PV-Prognose morgen für normale Freigabe
-Ab dieser prognostizierten PV-Energie für morgen gilt die Folgetagsprognose als ausreichend gut für die normale Reserveberechnung. Darunter kann zusätzliche Energie im Speicher zurückgehalten werden.
-
-### Zusatzreserve bei schlechter PV-Prognose
-Zusätzlicher prozentualer Reserveaufschlag, wenn die morgige PV-Prognose unter der Grenze für normale Freigabe liegt.
-
-### Bei sehr schlechter PV-Prognose Einspeisung sperren
-Wenn aktiviert, wird bei extrem schlechter PV-Prognose gar keine automatische Börseneinspeisung zugelassen.
-
-### Sehr schlechte PV-Prognose unter
-Grenzwert in kWh für die oben genannte vollständige Einspeisesperre.
+Die Felder **Faktor bei positivem Marktpreis**, **Faktor bei negativem Marktpreis** und **fixer Auf-/Abschlag** wirken ausschließlich bei „Benutzerdefiniert“. Die JSON-Preisvariable wird ausschließlich bei „Eigene JSON-Quelle“ verwendet.
 
 ## Automatik
 
@@ -202,6 +182,6 @@ Standardwert: **3 Tage**. Sobald mindestens drei verwertbare vollständige Archi
 
 ## Preisportal und Vorschauhorizont
 
-Die Marktdatenquelle ist als **Preisportal / Marktdatenquelle** auswählbar. Aktuell stehen **EPEX SPOT AT (smartENERGY)** und eine **eigene JSON-Quelle** zur Verfügung. Die Struktur ist so vorbereitet, dass weitere Preisportale später als zusätzliche Auswahl ergänzt werden können.
+Es gibt nur noch das Auswahlfeld **Preisquelle / Tarif**. Zur Auswahl stehen **EPEX SPOT AT 60 min**, **aWATTar SUNNY Spot 60min**, **Eigene JSON-Quelle** und **Benutzerdefiniert (Faktoren unten)**. Weitere Portale oder Tarifmodelle können später als zusätzliche Auswahl ergänzt werden.
 
-Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Werte werden im Diagramm als arithmetisches Stundenmittel dargestellt.
+Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Rohwerte werden bereits vor der Tarifberechnung zu arithmetischen 60-Minuten-Mittelwerten zusammengefasst.

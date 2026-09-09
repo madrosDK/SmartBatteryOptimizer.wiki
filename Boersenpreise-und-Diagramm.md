@@ -2,13 +2,13 @@
 
 ## Zweck
 
-Das Diagramm zeigt die für die Optimierung maßgebliche **Einspeisevergütung**. Grundlage sind standardmäßig die Day-Ahead-Stundenpreise der Preiszone **EPEX SPOT AT**. Der gewählte Einspeisetarif/Anbieter bestimmt anschließend, wie aus dem Marktpreis die tatsächliche Vergütung berechnet wird.
+Das Diagramm zeigt den für die Optimierung maßgeblichen Preis. Die Auswahl erfolgt über nur ein Feld **Preisquelle / Tarif**. Bei EPEX-basierten Varianten werden die von smartENERGY gelieferten 15-Minuten-Rohwerte zuerst zu einem arithmetischen **60-Minuten-EPEX-Stundenpreis** zusammengefasst.
 
 ## Anbieter-Auswahl
 
-Aktuell stehen **KELAG Sonnenplus Smart**, **EPEX SPOT AT 1:1**, **aWATTar SUNNY Spot 60min** und **Benutzerdefiniert** zur Auswahl. Die Struktur ist so aufgebaut, dass weitere Anbieter später als zusätzliche Tarifformeln ergänzt werden können.
+Aktuell stehen **EPEX SPOT AT 60 min**, **aWATTar SUNNY Spot 60min**, **Eigene JSON-Quelle** und **Benutzerdefiniert (Faktoren unten)** zur Auswahl. Die Struktur ist so aufgebaut, dass später weitere Portale oder Tarifmodelle als zusätzliche Auswahl ergänzt werden können.
 
-KELAG Sonnenplus Smart verwendet den EPEX-SPOT-AT-Stundenpreis als Basis der Vergütung. aWATTar SUNNY Spot 60min zieht 19 % des absoluten Marktpreises ab. Die benutzerdefinierte Variante verwendet getrennte Faktoren für positive und negative Preise plus einen festen Auf-/Abschlag.
+EPEX SPOT AT 60 min verwendet den Stundenpreis 1:1. aWATTar SUNNY Spot 60min zieht 19 % des absoluten EPEX-Stundenpreises ab. Die benutzerdefinierte Variante verwendet getrennte Faktoren für positive und negative Preise plus einen festen Auf-/Abschlag. Die eigene JSON-Quelle übernimmt die gelieferten Preise direkt.
 
 ## Diagramm
 
@@ -77,7 +77,7 @@ Das Preisdiagramm wird als vollständiges HTML-Dokument ausgegeben. Dadurch funk
 
 ## Darstellung ab Version 1.3.3
 
-Das Diagramm verwendet wieder ausschließlich die bewährte Highcharts-Balkendarstellung. Je Stunde werden die vier echten EPEX-15-Minuten-Werte gemittelt und als ein Stundenbalken dargestellt. Der Mittelwert in ct/kWh steht direkt über dem Balken. Eine zusätzliche Linienserie wird nicht mehr verwendet. Die interne Optimierung, Einspeiseplanung und AlphaESS-Steuerung bleiben unverändert im 15-Minuten-Raster.
+Das Diagramm verwendet wieder ausschließlich die bewährte Highcharts-Balkendarstellung. Je Stunde werden die verfügbaren EPEX-15-Minuten-Rohwerte gemittelt und als ein 60-Minuten-Preis verwendet und dargestellt. Der Mittelwert in ct/kWh steht direkt über dem Balken. Eine zusätzliche Linienserie wird nicht mehr verwendet. Die interne Optimierung, Einspeiseplanung und AlphaESS-Steuerung bleiben unverändert im 15-Minuten-Raster.
 
 
 ## Darstellung ab Version 1.3.4
@@ -98,6 +98,6 @@ Ab Version 1.4.8 zeigt das Börsenpreis-Diagramm direkt unter dem Titel den Zeit
 
 ## Preisportal und Vorschauhorizont
 
-Die Marktdatenquelle ist als **Preisportal / Marktdatenquelle** auswählbar. Aktuell stehen **EPEX SPOT AT (smartENERGY)** und eine **eigene JSON-Quelle** zur Verfügung. Die Struktur ist so vorbereitet, dass weitere Preisportale später als zusätzliche Auswahl ergänzt werden können.
+Es gibt nur noch das Auswahlfeld **Preisquelle / Tarif**. Zur Auswahl stehen **EPEX SPOT AT 60 min**, **aWATTar SUNNY Spot 60min**, **Eigene JSON-Quelle** und **Benutzerdefiniert (Faktoren unten)**. Weitere Portale oder Tarifmodelle können später als zusätzliche Auswahl ergänzt werden.
 
-Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Werte werden im Diagramm als arithmetisches Stundenmittel dargestellt.
+Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Rohwerte werden bereits vor der Tarifberechnung zu arithmetischen 60-Minuten-Mittelwerten zusammengefasst.
