@@ -11,3 +11,7 @@ SmartBatteryOptimizer optimiert die Batterieeinspeisung anhand von Börsenpreise
 - [[Boersenpreise-und-Diagramm]] – Balkendiagramm der Börsenpreise und markierte Einspeisefenster
 
 > Empfehlung: Die automatische Einspeisung erst aktivieren, wenn PV-Prognose, Nachtverbrauch und Batterie-Steuerung geprüft wurden.
+
+
+### Aktualisierungsintervalle (v1.4.9)
+Die Aktualisierung ist getrennt einstellbar: Preise/Optimierung (Standard 30 min), PV-Prognose/Open-Meteo (Standard 30 min) und PV-Istwerte/PV-Grafik (Standard 5 min). Die Batteriesteuerung wird weiterhin jede Minute geprüft. Die 5-Minuten-PV-Istaktualisierung verwendet lokale IP-Symcon-Archivwerte und löst keinen zusätzlichen Open-Meteo-Abruf aus.

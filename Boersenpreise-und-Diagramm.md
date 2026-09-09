@@ -90,3 +90,7 @@ Die Highcharts-Ausgabe verwendet wieder den bewährten einfachen Balkenaufbau au
 Das Diagramm zeigt ab Version 1.4.0 immer ein 24-Stunden-Zeitfenster ab der aktuellen Stunde. Ein Balken entspricht dem arithmetischen Mittel der verfügbaren vier 15-Minuten-Preise der jeweiligen Stunde.
 
 Die smartENERGY-API veröffentlicht die Preise des Folgetages erst ab etwa 17:00 Uhr. Vor diesem Zeitpunkt können die späteren Stunden des rollierenden 24-Stunden-Fensters daher noch keine echten Day-Ahead-Werte enthalten. Diese Stunden werden bewusst leer dargestellt und beim nächsten Abruf automatisch ergänzt; es werden keine Preise geschätzt oder erfunden.
+
+## Aktualisierungszeit
+
+Ab Version 1.4.8 zeigt das Börsenpreis-Diagramm direkt unter dem Titel den Zeitpunkt der letzten Aktualisierung. Neue Preiswerte werden im konfigurierten Aktualisierungsintervall (`RefreshMinutes`, Standard 30 Minuten, Minimum 5 Minuten) abgerufen. Die minütliche Batteriesteuerung führt keinen eigenen Preisabruf durch, sondern arbeitet mit den zuletzt geladenen Preis- und Plandaten.

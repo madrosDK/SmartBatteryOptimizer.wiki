@@ -125,3 +125,9 @@ Die PV-Grafik zeigt die Stundenwerte als **kWh pro Stunde**. Transparente gelbe 
 ## Stabilisierung PV-Prognose-Diagramm (v1.4.7)
 
 Die Highcharts-Ausgabe wurde wieder auf einen einfachen, IP-Symcon-kompatiblen Aufbau zurückgeführt. Beim Blättern zwischen Tagen wird das Diagramm vollständig neu aufgebaut. Prognose und Ist-Produktion werden weiterhin als kWh je Stunde dargestellt; die Ist-Werte sind transparent gelb überlagert.
+
+## Diagrammzeitraum und Aktualisierung
+
+Ab Version 1.4.8 zeigt das PV-Prognose-Diagramm nur den Bereich **06:00 bis 22:00 Uhr**. Das betrifft ausschließlich die Darstellung. Prognoseberechnung, Kalibrierung und Tages-kWh verwenden weiterhin den vollständigen Tag. Unter dem Diagrammtitel steht der Zeitpunkt der letzten Aktualisierung.
+
+Die Prognose wird im eingestellten Aktualisierungsintervall (`RefreshMinutes`, Standard 30 Minuten, Minimum 5 Minuten) neu geladen und berechnet. Eine manuelle Neuberechnung bzw. das Aktivieren der Einspeiseautomatik löst ebenfalls eine Aktualisierung aus.
