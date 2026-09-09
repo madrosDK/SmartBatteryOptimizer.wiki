@@ -131,3 +131,6 @@ Die Highcharts-Ausgabe wurde wieder auf einen einfachen, IP-Symcon-kompatiblen A
 Ab Version 1.4.8 zeigt das PV-Prognose-Diagramm nur den Bereich **06:00 bis 22:00 Uhr**. Das betrifft ausschließlich die Darstellung. Prognoseberechnung, Kalibrierung und Tages-kWh verwenden weiterhin den vollständigen Tag. Unter dem Diagrammtitel steht der Zeitpunkt der letzten Aktualisierung.
 
 Die Prognose wird im eingestellten Aktualisierungsintervall (`RefreshMinutes`, Standard 30 Minuten, Minimum 5 Minuten) neu geladen und berechnet. Eine manuelle Neuberechnung bzw. das Aktivieren der Einspeiseautomatik löst ebenfalls eine Aktualisierung aus.
+
+## Historische Prognosewerte
+Bereits vollständig vergangene Stunden werden nachträglich nicht mehr mit neueren Wetterprognosen überschrieben. Nur die aktuelle Stunde und zukünftige Stunden werden aktualisiert. So kann die damals gültige Prognose später korrekt mit der tatsächlichen Erzeugung verglichen werden.
