@@ -82,3 +82,13 @@ Bei 10.000 W Grenze und 500 W Toleranz wird ab **9.500 W** das Speichern neuer A
 Der gleichnamige Button löscht die gespeicherten Kalibrier-Messpunkte und Auto-Faktoren aller PV-Flächen. Danach startet jede aktivierte Auto-Kalibrierung wieder mit **1,000** und baut den Faktor aus neuen Messwerten über den eingestellten **Lernzeitraum PV-Auto-Faktor** neu auf.
 
 Das Zurücksetzen betrifft **nicht** das gelernte Verbraucherlastprofil und **nicht** den Nachtverbrauch. Bei Flächen mit unbekannter Ausrichtung werden allerdings auch die dafür gespeicherten gültigen PV-Lerntage gelöscht. Die automatische Einspeisung bleibt dann wieder gesperrt, bis die konfigurierte Zahl gültiger Lerntage erreicht ist.
+
+## Energie-basierte Auto-Kalibrierung ab v1.5.0
+
+Ab v1.5.0 wird der Auto-Faktor als echter Energievergleich in **kWh** gebildet. Das Modul integriert die theoretische Leistung vor Auto-Faktor und die gemessene String-/MPPT-Leistung über dieselben gültigen Zeitintervalle.
+
+`Auto-Faktor = Ist-Erzeugung kWh / Prognose vor Auto-Faktor kWh`
+
+Beispiel: Werden über die gültigen Lernintervalle 250,0 kWh prognostiziert und real 287,5 kWh erzeugt, ergibt sich 287,5 / 250,0 = **1,150**. Die Diagnose zeigt deshalb ab dieser Version Prognose-kWh, Ist-kWh, Verhältnis und den daraus begrenzten Auto-Faktor statt schwer interpretierbarer Watt-Summen.
+
+Der Lernzeitraum bleibt einstellbar, standardmäßig 30 Tage. Zeiträume mit erkannter Einspeisebegrenzung werden nicht integriert. Alte Watt-basierte Samples werden beim Update auf v1.5.0 einmalig gelöscht; die Auto-Kalibrierung startet sauber neu.

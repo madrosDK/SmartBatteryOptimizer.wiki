@@ -108,9 +108,9 @@ Die HTMLBox **PV-Kalibrierung Diagnose** macht die Berechnung pro PV-Fläche tra
 
 Die Berechnung des Auto-Faktors lautet:
 
-`Auto-Faktor = Summe gemessene Leistung / Summe theoretische Leistung vor Auto-Faktor`
+`Auto-Faktor = Summe tatsächlich erzeugte Energie (kWh) / Summe theoretische Energie vor Auto-Faktor (kWh)`
 
-Es werden ausschließlich gültige Samples innerhalb von **PVCalibrationDays** verwendet. Ein aktuelles Ist/Theorie-Verhältnis über 1 bedeutet, dass die reale Fläche momentan stärker liefert als die unkalibrierte Theorie. Liegt der langfristige Auto-Faktor trotzdem deutlich unter 1, zeigen die Lern-Summen, ob ältere bzw. andere Messpunkte dafür verantwortlich sind.
+Ab v1.5.0 werden ausschließlich energetisch integrierte, gültige Intervalle innerhalb von **PVCalibrationDays** verwendet. Prognose und Ist werden über denselben Zeitraum in kWh verglichen. Die Diagnose zeigt die aufsummierten kWh und macht damit unmittelbar sichtbar, warum ein Faktor größer oder kleiner 1 entsteht.
 
 ## Prognose heute und morgen
 

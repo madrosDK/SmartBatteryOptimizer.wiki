@@ -194,3 +194,7 @@ Die bereits konfigurierte **Hausverbrauch Leistung (W)** wird nicht nur für den
 ### Lernzeitraum PV-Auto-Faktor
 
 Legt fest, aus wie vielen zurückliegenden Tagen der automatische PV-Korrekturfaktor berechnet wird. Standard sind **30 Tage**. Ein größerer Wert glättet wechselnde Wetter- und Messbedingungen stärker; ein kleinerer Wert reagiert schneller auf Änderungen der Anlage. Der Zeitraum kann zwischen 1 und 90 Tagen eingestellt werden.
+
+### Mindestens gültige Tage für Tagesverbrauchsprofil
+
+Standardwert: **3 Tage**. Sobald mindestens drei verwertbare vollständige Archivtage vorhanden sind, verwendet das Modul das gelernte Tages-/Stundenverbrauchsprofil anstelle des Ersatzwerts. Der Wert ist separat einstellbar und funktioniert analog zur Mindestanzahl gültiger Nächte für die Nachtverbrauchsberechnung.
