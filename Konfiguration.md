@@ -125,7 +125,7 @@ Filtert ungewöhnliche Nächte heraus, damit z. B. eine einmalige große Nachtla
 Die eigene HTMLBox `Börsenpreis Diagramm` zeigt die effektive Einspeisevergütung. Jeder Preiszeitraum wird als eigener Balken dargestellt. Negative Vergütungen liegen unter der Nulllinie. Für die Batterieeinspeisung ausgewählte Intervalle werden hervorgehoben. Weitere Details: [[Boersenpreise-und-Diagramm]].
 
 ### Marktdatenquelle
-Standard ist **EPEX SPOT AT 15 min (smartENERGY API)**. Das Modul ruft die echten österreichischen EPEX-SPOT-AT-Day-Ahead-Viertelstundenpreise über `https://apis.smartenergy.at/market/v1/price` ab. Die API liefert 15-Minuten-Werte in ct/kWh; laut smartENERGY inklusive 20 % USt. und ohne Grund-/Abwicklungsgebühr. Preise des Folgetags werden dort ab etwa 17:00 Uhr bereitgestellt. Alternativ kann eine eigene JSON-Variable verwendet werden.
+Standard ist **EPEX SPOT AT (smartENERGY)**. Das Modul ruft die echten österreichischen EPEX-SPOT-AT-Day-Ahead-Viertelstundenpreise über `https://apis.smartenergy.at/market/v1/price` ab. Die API liefert 15-Minuten-Werte in ct/kWh; laut smartENERGY inklusive 20 % USt. und ohne Grund-/Abwicklungsgebühr. Preise des Folgetags werden dort ab etwa 17:00 Uhr bereitgestellt. Alternativ kann eine eigene JSON-Variable verwendet werden.
 
 ### Einspeisetarif / Anbieter
 Legt fest, wie aus dem EPEX-SPOT-AT-Marktpreis die für die Batterieoptimierung relevante Einspeisevergütung berechnet wird.
@@ -198,3 +198,10 @@ Legt fest, aus wie vielen zurückliegenden Tagen der automatische PV-Korrekturfa
 ### Mindestens gültige Tage für Tagesverbrauchsprofil
 
 Standardwert: **3 Tage**. Sobald mindestens drei verwertbare vollständige Archivtage vorhanden sind, verwendet das Modul das gelernte Tages-/Stundenverbrauchsprofil anstelle des Ersatzwerts. Der Wert ist separat einstellbar und funktioniert analog zur Mindestanzahl gültiger Nächte für die Nachtverbrauchsberechnung.
+
+
+## Preisportal und Vorschauhorizont
+
+Die Marktdatenquelle ist als **Preisportal / Marktdatenquelle** auswählbar. Aktuell stehen **EPEX SPOT AT (smartENERGY)** und eine **eigene JSON-Quelle** zur Verfügung. Die Struktur ist so vorbereitet, dass weitere Preisportale später als zusätzliche Auswahl ergänzt werden können.
+
+Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Werte werden im Diagramm als arithmetisches Stundenmittel dargestellt.

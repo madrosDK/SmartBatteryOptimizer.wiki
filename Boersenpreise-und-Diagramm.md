@@ -94,3 +94,10 @@ Die smartENERGY-API veröffentlicht die Preise des Folgetages erst ab etwa 17:00
 ## Aktualisierungszeit
 
 Ab Version 1.4.8 zeigt das Börsenpreis-Diagramm direkt unter dem Titel den Zeitpunkt der letzten Aktualisierung. Neue Preiswerte werden im konfigurierten Aktualisierungsintervall (`RefreshMinutes`, Standard 30 Minuten, Minimum 5 Minuten) abgerufen. Die minütliche Batteriesteuerung führt keinen eigenen Preisabruf durch, sondern arbeitet mit den zuletzt geladenen Preis- und Plandaten.
+
+
+## Preisportal und Vorschauhorizont
+
+Die Marktdatenquelle ist als **Preisportal / Marktdatenquelle** auswählbar. Aktuell stehen **EPEX SPOT AT (smartENERGY)** und eine **eigene JSON-Quelle** zur Verfügung. Die Struktur ist so vorbereitet, dass weitere Preisportale später als zusätzliche Auswahl ergänzt werden können.
+
+Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Werte werden im Diagramm als arithmetisches Stundenmittel dargestellt.
