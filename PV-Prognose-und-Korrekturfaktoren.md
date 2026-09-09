@@ -100,3 +100,18 @@ So vermeidest du, dieselbe Abweichung gleichzeitig über mehrere Faktoren manuel
 
 ## PV-Prognose Diagramm
 Ab Version 1.4.3 gibt es eine eigene HTMLBox **PV-Prognose Diagramm**. Sie zeigt für den kommenden Kalendertag 24 Stunden als Balken. Die Balkenhöhe ist die prognostizierte mittlere Gesamtleistung aller aktiven PV-Flächen in kW. Über relevanten Balken steht der kW-Wert. Unter der Grafik werden die erwartete Tagesenergie in kWh und der Zeitpunkt angezeigt, ab dem die prognostizierte PV-Leistung die konfigurierte Morgenschwelle überschreitet.
+
+
+## Diagnose der Auto-Kalibrierung (ab 1.4.4)
+
+Die HTMLBox **PV-Kalibrierung Diagnose** macht die Berechnung pro PV-Fläche transparent. Angezeigt werden Theorie vor Auto-Faktor, Prognose mit Auto-Faktor, gemessene String-/MPPT-Leistung, aktuelles Verhältnis Ist/Theorie, Lern-Summen, Auto-Faktor, Samplezahl und letzter Lernwert.
+
+Die Berechnung des Auto-Faktors lautet:
+
+`Auto-Faktor = Summe gemessene Leistung / Summe theoretische Leistung vor Auto-Faktor`
+
+Es werden ausschließlich gültige Samples innerhalb von **PVCalibrationDays** verwendet. Ein aktuelles Ist/Theorie-Verhältnis über 1 bedeutet, dass die reale Fläche momentan stärker liefert als die unkalibrierte Theorie. Liegt der langfristige Auto-Faktor trotzdem deutlich unter 1, zeigen die Lern-Summen, ob ältere bzw. andere Messpunkte dafür verantwortlich sind.
+
+## Prognose heute und morgen
+
+Zusätzlich zu **PV Prognose morgen** gibt es **PV Prognose heute**. Das Highcharts-PV-Diagramm zeigt 48 Stunden: heute 00:00–24:00 und morgen 00:00–24:00 als stündliche Balken, mit einer optischen Tagestrennung.
