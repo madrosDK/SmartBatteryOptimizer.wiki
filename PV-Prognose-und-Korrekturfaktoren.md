@@ -99,7 +99,7 @@ So vermeidest du, dieselbe Abweichung gleichzeitig über mehrere Faktoren manuel
 
 
 ## PV-Prognose Diagramm
-Ab Version 1.4.3 gibt es eine eigene HTMLBox **PV-Prognose Diagramm**. Sie zeigt für den kommenden Kalendertag 24 Stunden als Balken. Die Balkenhöhe ist die prognostizierte mittlere Gesamtleistung aller aktiven PV-Flächen in kW. Über relevanten Balken steht der kW-Wert. Unter der Grafik werden die erwartete Tagesenergie in kWh und der Zeitpunkt angezeigt, ab dem die prognostizierte PV-Leistung die konfigurierte Morgenschwelle überschreitet.
+Ab Version 1.4.4 zeigt die HTMLBox **PV-Prognose Diagramm** heute und morgen als 48 Stundenbalken. Die Balkenhöhe ist die prognostizierte mittlere Gesamtleistung aller aktiven PV-Flächen in kW. Ab Version 1.4.5 wird für den heutigen Tag zusätzlich die tatsächlich gemessene PV-Leistung als schmalerer **gelber Balken direkt über der Prognose** dargestellt. Unter der Grafik stehen Prognose heute, tatsächliche Produktion heute bis jetzt und Prognose morgen. Die Ist-Daten stammen bevorzugt aus der konfigurierten PV-Istleistung-Gesamtvariable; andernfalls werden die PV-String-/MPPT-Variablen der aktiven Flächen summiert. Die aktuelle Stunde zeigt den Mittelwert bis zum jetzigen Zeitpunkt.
 
 
 ## Diagnose der Auto-Kalibrierung (ab 1.4.4)
