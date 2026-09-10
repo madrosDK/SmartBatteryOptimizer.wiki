@@ -134,3 +134,10 @@ Die Prognose wird im eingestellten Aktualisierungsintervall (`RefreshMinutes`, S
 
 ## Historische Prognosewerte
 Bereits vollständig vergangene Stunden werden nachträglich nicht mehr mit neueren Wetterprognosen überschrieben. Nur die aktuelle Stunde und zukünftige Stunden werden aktualisiert. So kann die damals gültige Prognose später korrekt mit der tatsächlichen Erzeugung verglichen werden.
+
+## Prognosequellen Open-Meteo und Forecast.Solar
+Open-Meteo und Forecast.Solar können unabhängig voneinander aktiviert werden. Ist nur eine Quelle aktiv, wird ausschließlich diese verwendet. Sind beide aktiv, entsteht die verwendete PV-Prognose als automatisch gewichtete Kombination.
+
+Die Gewichtung wird aus den historischen Prognosefehlern gelernt. Dazu werden die Prognosen jeder Quelle stundenweise eingefroren und später mit der tatsächlichen PV-Erzeugung verglichen. Die Quelle mit dem geringeren mittleren absoluten Stundenfehler erhält ein höheres Gewicht. Der Lernzeitraum ist konfigurierbar. Bei noch zu wenigen historischen Vergleichswerten werden beide Quellen zunächst gleich gewichtet.
+
+Forecast.Solar kann mit der kostenlosen Public API ohne API-Key verwendet werden. Optional kann ein eigener Forecast.Solar API-Key eingetragen werden.
