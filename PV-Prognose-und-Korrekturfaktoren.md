@@ -141,3 +141,11 @@ Open-Meteo und Forecast.Solar können unabhängig voneinander aktiviert werden. 
 Die Gewichtung wird aus den historischen Prognosefehlern gelernt. Dazu werden die Prognosen jeder Quelle stundenweise eingefroren und später mit der tatsächlichen PV-Erzeugung verglichen. Die Quelle mit dem geringeren mittleren absoluten Stundenfehler erhält ein höheres Gewicht. Der Lernzeitraum ist konfigurierbar. Bei noch zu wenigen historischen Vergleichswerten werden beide Quellen zunächst gleich gewichtet.
 
 Forecast.Solar kann mit der kostenlosen Public API ohne API-Key verwendet werden. Optional kann ein eigener Forecast.Solar API-Key eingetragen werden.
+
+## pvnode
+pvnode V2 kann als dritte Prognosequelle aktiviert werden. Erforderlich sind eine in pvnode angelegte Site, deren `site_id` sowie ein API-Key. Der API-Key wird als Bearer-Token an `GET /v2/forecast/{site_id}` gesendet. Das Modul fordert heute und morgen in UTC an und fasst die gelieferten 15-Minuten-Leistungswerte zu Stundenwerten zusammen.
+
+pvnode wird wie die anderen Quellen getrennt historisiert. Vollständig vergangene Prognosestunden werden nicht mehr verändert und fließen anschließend in die automatische Quellengewichtung ein.
+
+### Schutz bei falschen Zugangsdaten
+Wird eine pvnode-Abfrage wegen ungültiger Authentifizierung oder ungültiger Site dreimal hintereinander von der API abgelehnt, deaktiviert das Modul die pvnode-Quelle automatisch und entfernt den Haken `pvnode verwenden` aus der gespeicherten Instanzkonfiguration. Dadurch werden keine weiteren unnötigen Fehlanfragen erzeugt. Nach Korrektur von API-Key oder Site-ID muss `pvnode verwenden` erneut angehakt und die Konfiguration übernommen werden. Rate-Limits, Netzwerkprobleme und Serverfehler werden nicht als falsche Zugangsdaten gezählt.
