@@ -194,3 +194,8 @@ Bei aktivem Debug enthält das PV-Prognosediagramm zusätzlich je aktive Quelle 
 
 ## Debug-Modus
 Wird der Debug-Modus aktiviert oder deaktiviert und die Konfiguration mit **Übernehmen** gespeichert, führt das Modul sofort eine vollständige Neuberechnung aus. Alle HTMLBoxen und Grafiken werden dabei neu erzeugt. Die zusätzlichen Prognosereihen der einzelnen Anbieter werden deshalb ohne Wartezeit ein- bzw. ausgeblendet.
+
+### Debug-Modus: asynchroner Neuaufbau
+Beim Ändern des Debug-Hakens startet `ApplyChanges()` nur einen kurzen One-Shot-Timer. Dadurch wartet die Konfiguration nicht auf Open-Meteo, Forecast.Solar, pvnode oder andere externe Abfragen. Die vorhandenen HTML-Ausgaben werden im Timer-Lauf zuerst sofort neu gerendert; anschließend erfolgt die vollständige Aktualisierung.
+
+Alle aktivierten Prognoseanbieter bleiben im Debug-PV-Diagramm einzeln anwählbar. Ein temporär fehlgeschlagener Abruf entfernt die Quelle nicht aus der Legende. Angezeigt wird ihre zuletzt gelernte Gewichtung.
