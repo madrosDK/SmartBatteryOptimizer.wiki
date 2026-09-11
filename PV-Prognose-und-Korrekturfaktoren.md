@@ -149,3 +149,9 @@ pvnode wird wie die anderen Quellen getrennt historisiert. Vollständig vergange
 
 ### Schutz bei falschen Zugangsdaten
 Wird eine pvnode-Abfrage wegen ungültiger Authentifizierung oder ungültiger Site dreimal hintereinander von der API abgelehnt, deaktiviert das Modul die pvnode-Quelle automatisch und entfernt den Haken `pvnode verwenden` aus der gespeicherten Instanzkonfiguration. Dadurch werden keine weiteren unnötigen Fehlanfragen erzeugt. Nach Korrektur von API-Key oder Site-ID muss `pvnode verwenden` erneut angehakt und die Konfiguration übernommen werden. Rate-Limits, Netzwerkprobleme und Serverfehler werden nicht als falsche Zugangsdaten gezählt.
+
+
+## Debug-Modus (ab 1.5.7)
+Über `Debug-Ausgaben aktivieren` kann eine ausführliche Diagnose zugeschaltet werden. Protokolliert werden unter anderem Aktualisierungsläufe, Prognosequellen und empfangene Datenmengen, PV-Quellengewichtung inklusive Anzahl historischer Vergleichswerte und MAE, PV-/Verbrauchslernen, Preisabruf, Einspeiseplanung, Steuerentscheidung und AlphaESS-Befehle. Zugangsschlüssel werden nicht ins Debug geschrieben.
+
+Bei aktivem Debug enthält das PV-Prognosediagramm zusätzlich je aktive Quelle eine separat über die Legende einblendbare Prognoseserie. Die Anbieterreihen sind standardmäßig ausgeblendet, damit die bisherige kombinierte Prognose übersichtlich bleibt. Beim Namen jeder Anbieterreihe wird die aktuell gelernte Gewichtung in Prozent angezeigt. Vergangene Stundenwerte stammen weiterhin aus den eingefrorenen Quellprognosen und werden nicht nachträglich geändert.
