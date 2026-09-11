@@ -199,3 +199,14 @@ Wird der Debug-Modus aktiviert oder deaktiviert und die Konfiguration mit **Übe
 Beim Ändern des Debug-Hakens startet `ApplyChanges()` nur einen kurzen One-Shot-Timer. Dadurch wartet die Konfiguration nicht auf Open-Meteo, Forecast.Solar, pvnode oder andere externe Abfragen. Die vorhandenen HTML-Ausgaben werden im Timer-Lauf zuerst sofort neu gerendert; anschließend erfolgt die vollständige Aktualisierung.
 
 Alle aktivierten Prognoseanbieter bleiben im Debug-PV-Diagramm einzeln anwählbar. Ein temporär fehlgeschlagener Abruf entfernt die Quelle nicht aus der Legende. Angezeigt wird ihre zuletzt gelernte Gewichtung.
+
+## Tag/Nacht automatisch bestimmen
+Bei aktiviertem **Tag/Nacht automatisch bestimmen** werden Sonnenaufgang und Sonnenuntergang aus zwei ausgewählten IP-Symcon-Variablen gelesen.
+
+Standard:
+- Nachtbeginn = Sonnenuntergang minus 60 Minuten
+- Nachtende = Sonnenaufgang plus 60 Minuten
+
+Beide Abstände sind von 0 bis 360 Minuten einstellbar. Beispiel: Sonnenuntergang 19:30 und Sonnenaufgang 06:15 ergeben mit den Standardwerten 18:30 bis 07:15.
+
+Im Automatikmodus verschwinden die manuellen Felder aus der Konfiguration. Wird die Automatik abgeschaltet, erscheinen stattdessen **Nacht beginnt manuell** und **Nacht endet manuell**. Für historische Lernwerte versucht das Modul, die archivierten Sonnenvariablen zu verwenden.
