@@ -85,3 +85,8 @@ Dadurch wird bei einer hohen PV-Prognose nicht mehr automatisch angenommen, dass
 
 ## Verbrauchsaufteilung für morgen
 Ab Version 1.6.2 ist die 24-Stunden-Gesamtverbrauchsprognose die feste Obergrenze. Sie wird überschneidungsfrei in Nachtverbrauch, Verbrauch während prognostizierter PV-Zeit und übrigen Tagverbrauch zerlegt. Die drei Werte ergeben zusammen exakt die Gesamtverbrauchsprognose.
+
+## Netzlimit-Schutz
+Bei aktivierter PV-Abregelungsvermeidung prüft der Optimierer zusätzlich die Leistung. Aus prognostizierter PV-Leistung und gelerntem Hausverbrauch wird die mögliche Netzeinspeisung je 15-Minuten-Planungsslot berechnet. Überschreitet sie das eingestellte Netzlimit abzüglich Sicherheitsabstand, wird vor dem ersten kritischen Zeitraum Speicherplatz freigeplant.
+
+Die maximale Batterieladeleistung begrenzt, wie viel Überschuss die Batterie in einem kritischen Slot aufnehmen kann. Ist selbst bei leerem Speicher die notwendige Aufnahmeleistung größer, wird die verbleibende Energie als unvermeidbare Abregelung ausgewiesen.
