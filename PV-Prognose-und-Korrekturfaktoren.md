@@ -155,3 +155,6 @@ Wird eine pvnode-Abfrage wegen ungültiger Authentifizierung oder ungültiger Si
 Über `Debug-Ausgaben aktivieren` kann eine ausführliche Diagnose zugeschaltet werden. Protokolliert werden unter anderem Aktualisierungsläufe, Prognosequellen und empfangene Datenmengen, PV-Quellengewichtung inklusive Anzahl historischer Vergleichswerte und MAE, PV-/Verbrauchslernen, Preisabruf, Einspeiseplanung, Steuerentscheidung und AlphaESS-Befehle. Zugangsschlüssel werden nicht ins Debug geschrieben.
 
 Bei aktivem Debug enthält das PV-Prognosediagramm zusätzlich je aktive Quelle eine separat über die Legende einblendbare Prognoseserie. Die Anbieterreihen sind standardmäßig ausgeblendet, damit die bisherige kombinierte Prognose übersichtlich bleibt. Beim Namen jeder Anbieterreihe wird die aktuell gelernte Gewichtung in Prozent angezeigt. Vergangene Stundenwerte stammen weiterhin aus den eingefrorenen Quellprognosen und werden nicht nachträglich geändert.
+
+## Sichtbarkeit der Debug-Prognoselinien
+Die zuletzt über die Highcharts-Legende gewählte Sichtbarkeit von Open-Meteo, Forecast.Solar und pvnode wird im Browser gespeichert und nach Aktualisierung oder Neuaufbau wiederhergestellt.

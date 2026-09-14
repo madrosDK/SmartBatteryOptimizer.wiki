@@ -82,3 +82,6 @@ Für jede PV-Stunde gilt vereinfacht:
 Aus der Summe dieser Überschüsse wird berechnet, wie weit der Speicher am Morgen entladen sein darf, damit der konfigurierte Ziel-SoC am Ende des nächsten PV-Tages voraussichtlich wieder erreicht wird.
 
 Dadurch wird bei einer hohen PV-Prognose nicht mehr automatisch angenommen, dass die gesamte erzeugte Energie zum Batterieladen zur Verfügung steht. Laufende Verbraucher werden zuerst berücksichtigt.
+
+## Verbrauchsaufteilung für morgen
+Ab Version 1.6.2 ist die 24-Stunden-Gesamtverbrauchsprognose die feste Obergrenze. Sie wird überschneidungsfrei in Nachtverbrauch, Verbrauch während prognostizierter PV-Zeit und übrigen Tagverbrauch zerlegt. Die drei Werte ergeben zusammen exakt die Gesamtverbrauchsprognose.
