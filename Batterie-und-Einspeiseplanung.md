@@ -90,3 +90,6 @@ Ab Version 1.6.2 ist die 24-Stunden-Gesamtverbrauchsprognose die feste Obergrenz
 Bei aktivierter PV-Abregelungsvermeidung prüft der Optimierer zusätzlich die Leistung. Aus prognostizierter PV-Leistung und gelerntem Hausverbrauch wird die mögliche Netzeinspeisung je 15-Minuten-Planungsslot berechnet. Überschreitet sie das eingestellte Netzlimit abzüglich Sicherheitsabstand, wird vor dem ersten kritischen Zeitraum Speicherplatz freigeplant.
 
 Die maximale Batterieladeleistung begrenzt, wie viel Überschuss die Batterie in einem kritischen Slot aufnehmen kann. Ist selbst bei leerem Speicher die notwendige Aufnahmeleistung größer, wird die verbleibende Energie als unvermeidbare Abregelung ausgewiesen.
+
+### 1.9.4 – Lastprofil und Rest-SoC
+Eigenes Highcharts-Diagramm für das gelernte 24-Stunden-Lastprofil mit Ist-Verbrauch und Navigation über die letzten sieben Tage. Zusätzlich kann ein gewünschter Rest-SoC nach der Nacht-Einspeisung eingestellt werden (Standard 30 %). Kann die korrigierte PV-Prognose den erwarteten Tagesverbrauch decken, darf bis zu diesem Ziel entladen werden; bei zu wenig PV wird automatisch mehr Energie reserviert. Der Minimum-SoC bleibt absolute Untergrenze.
