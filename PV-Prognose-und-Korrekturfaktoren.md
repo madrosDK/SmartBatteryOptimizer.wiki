@@ -158,3 +158,8 @@ Bei aktivem Debug enthält das PV-Prognosediagramm zusätzlich je aktive Quelle 
 
 ## Sichtbarkeit der Debug-Prognoselinien
 Die zuletzt über die Highcharts-Legende gewählte Sichtbarkeit von Open-Meteo, Forecast.Solar und pvnode wird im Browser gespeichert und nach Aktualisierung oder Neuaufbau wiederhergestellt.
+
+### 1.9.6 – Stundenfaktor-Fallback und Forecast.Solar Public
+Fehlt für eine Prognosestunde ein eigener PV-Korrekturfaktor, z. B. weil das Lernen wegen der Einspeisebegrenzung gesperrt war, verwendet die Prognose nun den Mittelwert der übrigen gültigen Stundenfaktoren. Nur wenn noch keine Stundenfaktoren vorhanden sind, wird auf den langfristigen Gesamtfaktor zurückgegriffen. Die Faktor-Minimum-/Maximumgrenzen gelten auch für den Fallback. Ersatzwerte werden nicht in die Lerndaten zurückgeschrieben.
+
+Forecast.Solar Public wird pro aktiver PV-Fläche separat über `estimate/{lat}/{lon}/{Neigung}/{Azimut}/{kWp}` abgefragt. Die stündlichen Ergebnisse der Flächen werden danach zur Forecast.Solar-Gesamtprognose summiert. pvnode V2 bleibt unverändert.
