@@ -99,3 +99,14 @@ Der zusätzliche 30-%-Rest-SoC aus 1.9.4 wurde wieder entfernt. Für die Einspei
 
 ### 1.9.7 – Manuelle Aktionen und direkte Rückmeldung
 Alle Konfigurations-Buttons schreiben jetzt sofort den Status der manuellen Aktion in die Variable `Letzte manuelle Aktion` und geben nach Abschluss eine sichtbare Rückmeldung im Konfigurationsformular aus. Nachtverbrauch und Verbrauchsprofil aktualisieren anschließend unmittelbar die abhängigen Anzeigen und den Plan. Das Zurücksetzen der PV-Kalibrierung löscht die Auto-Faktoren und berechnet PV-Prognose, Highcharts, Diagnose und Einspeiseplan sofort neu; ein Warten auf den nächsten 1-Minuten-Steuerlauf ist nicht mehr nötig. Für den manuellen Stopp gibt es einen eigenen Button-Handler, damit interne Stop-Aufrufe keine Formularausgabe erzeugen.
+
+### 1.9.12 – Lastprofil: keine Ist-Werte aus der Zukunft
+Im Verbrauchs-/Lastprofil-Diagramm werden für den heutigen Tag Ist-Balken nur noch für bereits begonnene Stunden erzeugt. Zukünftige Stunden erhalten `null` und werden von Highcharts nicht gezeichnet. Die angezeigte Ist-Tagessumme summiert ebenfalls nur die bis jetzt dargestellten Ist-Stunden. Historische Tage bleiben vollständig.
+
+### 1.9.13 – Vollständige Aktualisierung bei Modulupdate und per Button
+Bei einem echten Versionswechsel des Moduls wird nach `ApplyChanges()` automatisch ein einmaliger Vollrefresh gestartet. Dieser lernt Nachtverbrauch und Verbrauchsprofil erneut aus den vorhandenen Archivdaten (ohne Kalibrierwerte zurückzusetzen), ruft die aktuellen Prognose-/Preisquellen ab, berechnet Planung und Statuswerte neu und rendert sämtliche abhängigen HTMLBoxen/Diagramme neu. Ein normales erneutes `Übernehmen` innerhalb derselben Version löst keinen zusätzlichen automatischen Vollrefresh aus.
+
+Im Konfigurationsformular gibt es zusätzlich den Button `ALLES AKTUALISIEREN`. Er startet denselben vollständigen Ablauf jederzeit manuell und läuft über einen Worker-Timer, damit der Button nicht auf externe Provider warten muss. Der Fortschritt und der Abschluss werden in `Letzte manuelle Aktion` angezeigt.
+
+### 1.9.14 – Aktualisieren ohne erneutes Archiv-Lernen
+Der automatische Lauf nach einem Modulupdate und der Button `ALLES AKTUALISIEREN` lernen Nachtverbrauch und Verbrauchsprofil nicht mehr neu aus dem Archiv. Die bereits gespeicherten Lernwerte bleiben unverändert. Aktualisiert werden die aktuellen externen Daten/Preise, die daraus abhängige aktuelle Planung sowie alle Werte, HTMLBoxen und Highcharts-Anzeigen. Die separaten Buttons `Nur Nachtverbrauch neu lernen` und `Verbrauchsprofil neu lernen` bleiben die einzigen manuellen Funktionen, die diese Lernwerte gezielt neu aus dem Archiv bestimmen.

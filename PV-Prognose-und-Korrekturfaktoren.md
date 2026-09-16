@@ -177,3 +177,8 @@ Die in 1.9.8 ergänzte Speicherung des ausgewählten Lastprofil-Tages enthielt i
 
 ### 1.9.11 – PV-Debug-Sichtbarkeit bleibt auch bei HTMLBox-Aktualisierung erhalten
 Die Sichtbarkeit der einzelnen Debug-Prognosequellen wird nicht mehr ausschließlich im JavaScript/localStorage der aktuellen Highcharts-Instanz gehalten. Bei einem Legend-Klick wird der Zustand zusätzlich über `RequestAction` im Modul gespeichert. Beim vollständigen Neuaufbau der PV-HTMLBox wird dieser Zustand wieder als Startwert in Highcharts übernommen. Dadurch bleiben aktivierte/deaktivierte Debug-Profile sowohl beim Blättern als auch nach Prognose-, Istwert- und HTMLBox-Aktualisierungen erhalten.
+
+### 1.9.15 – PV-Reset setzt auch Prognoseanbieter-Gewichtung zurück
+`PV-Kalibrierung / Auto-Faktoren zurücksetzen` löscht jetzt zusätzlich die gelernte Anbietergewichtung und deren Fehlerhistorie. Alle aktuell aktivierten Prognosequellen erhalten unmittelbar eine neutrale Gleichgewichtung (bei drei Quellen je 33,3 %). Die Historie muss ebenfalls gelöscht werden, da die Gewichte sonst bei der nächsten Berechnung sofort wieder aus den alten Prognosefehlern rekonstruiert würden.
+
+Der Reset führt keine externen Forecast-Abfragen mehr aus und wartet daher nicht auf Forecast.Solar, Open-Meteo oder pvnode. Vorhandene Prognosedaten bleiben bis zur nächsten regulären Aktualisierung bestehen; Diagramm und Diagnose werden unmittelbar mit Auto-Faktor 1,000 und neutralen Anbietergewichten neu gerendert. Danach beginnt das automatische Gewichtslernen mit neuen Daten von vorne.
