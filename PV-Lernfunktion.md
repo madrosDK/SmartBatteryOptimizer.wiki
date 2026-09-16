@@ -92,3 +92,6 @@ Ab v1.5.0 wird der Auto-Faktor als echter Energievergleich in **kWh** gebildet. 
 Beispiel: Werden über die gültigen Lernintervalle 250,0 kWh prognostiziert und real 287,5 kWh erzeugt, ergibt sich 287,5 / 250,0 = **1,150**. Die Diagnose zeigt deshalb ab dieser Version Prognose-kWh, Ist-kWh, Verhältnis und den daraus begrenzten Auto-Faktor statt schwer interpretierbarer Watt-Summen.
 
 Der Lernzeitraum bleibt einstellbar, standardmäßig 30 Tage. Zeiträume mit erkannter Einspeisebegrenzung werden nicht integriert. Alte Watt-basierte Samples werden beim Update auf v1.5.0 einmalig gelöscht; die Auto-Kalibrierung startet sauber neu.
+
+### 1.9.25 – PV-Kalibrierung im 30-Sekunden-Takt
+Die PV-Kalibrierung und die Diagnose-HTMLBox werden alle 30 Sekunden aus lokalen IP-Symcon-Werten aktualisiert. Eine erkannte Einspeiseabregelung bleibt verriegelt und wird erst aufgehoben, wenn die Einspeisung fünf Minuten durchgehend unter der konfigurierten Sperrschwelle liegt. Ein einzelner Messwert unterhalb der Schwelle hebt die Sperre nicht auf. Externe Prognoseanbieter werden dadurch nicht häufiger abgefragt.
