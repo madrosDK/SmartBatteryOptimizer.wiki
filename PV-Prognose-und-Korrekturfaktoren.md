@@ -187,3 +187,6 @@ Der Reset führt keine externen Forecast-Abfragen mehr aus und wartet daher nich
 Der Reset-Aufruf der PV-Kalibrierungsdiagnose übergibt wieder die erforderliche Forecast-Struktur; dadurch tritt der Fehler `Too few arguments ... RenderPVCalibrationDiagnosisHTML()` nicht mehr auf.
 
 Beim Zurücksetzen der Anbietergewichtung wird `PVSourceForecastHistoryJSON` nicht mehr gelöscht, da diese Historie zugleich die Open-Meteo-, Forecast.Solar- und pvnode-Debug-Linien im PV-Highcharts versorgt. Stattdessen wird ein Lern-Reset-Zeitstempel gespeichert. Die vorhandenen Debug-Linien bleiben dadurch sichtbar, während alte Vergleichstage nicht erneut zur Berechnung der Anbietergewichtung herangezogen werden. Direkt nach Reset starten alle aktiven Quellen weiterhin neutral gleichgewichtet.
+
+### 1.9.20 – Forecast.Solar HTTPS-Abruf und Fehlerdiagnose
+Forecast.Solar wird bevorzugt über cURL abgerufen. Dadurch werden HTTPS-, DNS-, Timeout- und Verbindungsfehler mit konkretem cURL-Fehlercode und Fehlertext sichtbar. Die Debug-HTML zeigt zusätzlich Abrufmethode, effektive URL, HTTP-Status, Antwortdauer und Response-Header. Falls cURL in der IP-Symcon-PHP-Umgebung nicht verfügbar ist, wird weiterhin der PHP-Stream verwendet; dessen tatsächliche Fehlermeldung aus `error_get_last()` wird nun ebenfalls protokolliert.
