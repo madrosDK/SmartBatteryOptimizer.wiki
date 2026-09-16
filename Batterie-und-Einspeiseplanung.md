@@ -96,3 +96,6 @@ Eigenes Highcharts-Diagramm für das gelernte 24-Stunden-Lastprofil mit Ist-Verb
 
 ### 1.9.5 – Mindest-SoC als Laufzeitvariable
 Der zusätzliche 30-%-Rest-SoC aus 1.9.4 wurde wieder entfernt. Für die Einspeiseplanung gilt ausschließlich der konfigurierte Mindest-SoC als absolute Untergrenze. Der Mindest-SoC steht zusätzlich als beschreibbare IP-Symcon-Variable `Mindest-SoC` zur Verfügung und kann damit direkt im Frontend bzw. per Skript geändert werden. Die Laufzeitvariable wird in Planung, Steuerung, Testentladung und AlphaESS-Dispatch verwendet.
+
+### 1.9.7 – Manuelle Aktionen und direkte Rückmeldung
+Alle Konfigurations-Buttons schreiben jetzt sofort den Status der manuellen Aktion in die Variable `Letzte manuelle Aktion` und geben nach Abschluss eine sichtbare Rückmeldung im Konfigurationsformular aus. Nachtverbrauch und Verbrauchsprofil aktualisieren anschließend unmittelbar die abhängigen Anzeigen und den Plan. Das Zurücksetzen der PV-Kalibrierung löscht die Auto-Faktoren und berechnet PV-Prognose, Highcharts, Diagnose und Einspeiseplan sofort neu; ein Warten auf den nächsten 1-Minuten-Steuerlauf ist nicht mehr nötig. Für den manuellen Stopp gibt es einen eigenen Button-Handler, damit interne Stop-Aufrufe keine Formularausgabe erzeugen.
