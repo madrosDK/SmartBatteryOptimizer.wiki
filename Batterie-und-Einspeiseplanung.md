@@ -115,3 +115,10 @@ Der automatische Lauf nach einem Modulupdate und der Button `ALLES AKTUALISIEREN
 Die Preis-Einspeiseautomatik beendet einen geplanten Verkauf nicht mehr ausschließlich anhand `MaxDischargePowerW × Zeit`. Die im Plan vorgesehene Energie wird als Zielmenge gespeichert und während der Ausführung aus der bereits vorhandenen Variable `PVCalibrationFeedInVariable` gemessen. Bei einer typischen Netzbezug-Variable mit negativer Einspeisung muss `PVCalibrationFeedInInvert` aktiviert sein. Hausverbrauch wird dadurch automatisch berücksichtigt: 20 kW Batterieentladung bei 3 kW Hausverbrauch ergeben nur etwa 17 kW gemessene Netzeinspeisung. Die Automatik läuft weiter, bis die geplante Netzenergie erreicht ist, Mindest-SoC oder Nachtende greifen. Der AlphaESS-Time-Wert dient währenddessen nur als 120-s-Watchdog und wird vom 1-Minuten-Control erneuert.
 
 Außerdem prüft `Control()` geplante Preisslots jetzt vor der zusätzlichen aktuellen Tag/Nacht-Verzweigung. Der Einspeiseplan ist bereits mit denselben Nachtgrenzen erstellt; dadurch kann ein gültiger geplanter Slot am Startzeitpunkt nicht mehr durch eine zweite Tagesprüfung blockiert werden. Neue Variablen zeigen Ziel- und tatsächlich gemessene Einspeisemenge des laufenden Vorgangs.
+
+
+## Einspeiseplanung mit Lastprofil (v1.9.48)
+
+Bei der Preis-Einspeisung wird die theoretische Batterie-/Wechselrichterleistung nicht mehr 1:1 als mögliche Netzeinspeisung angesetzt. Für den jeweiligen Zeitpunkt wird das gelernte stündliche Lastprofil abgezogen. Zusätzlich werden die konfigurierte maximale Entladeleistung und die effektive Netzeinspeisegrenze berücksichtigt.
+
+Während einer aktiven Einspeisung bleibt die tatsächlich am Netzanschluss gemessene exportierte Energie maßgeblich. Alle 5 Minuten wird aus der noch fehlenden Zielenergie und dem Lastprofil eine neue Restlaufzeit berechnet. Die AlphaESS Dispatch Time wird auf diese Restlaufzeit zuzüglich 30 % Sicherheitsreserve gesetzt.

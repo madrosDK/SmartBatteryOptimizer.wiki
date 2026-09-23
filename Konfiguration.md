@@ -210,3 +210,6 @@ Standard:
 Beide Abstände sind von 0 bis 360 Minuten einstellbar. Beispiel: Sonnenuntergang 19:30 und Sonnenaufgang 06:15 ergeben mit den Standardwerten 18:30 bis 07:15.
 
 Im Automatikmodus verschwinden die manuellen Felder aus der Konfiguration. Wird die Automatik abgeschaltet, erscheinen stattdessen **Nacht beginnt manuell** und **Nacht endet manuell**. Für historische Lernwerte versucht das Modul, die archivierten Sonnenvariablen zu verwenden.
+
+### Datenexport
+Über **Gespeicherte Modul-Daten als JSON exportieren** werden alle internen Lern-, Kalibrierungs-, Prognose-, Cache-, Preis-, Plan- und Statusattribute sowie die aktuellen Modulvariablen in eine JSON-Datei geschrieben. Die Datei liegt unter `user/SmartBatteryOptimizer/` im IP-Symcon-Kernelverzeichnis. API-Schlüssel werden nicht exportiert. Historische Rohwerte der referenzierten IP-Symcon-Variablen bleiben im normalen IP-Symcon-Archiv und werden nicht dupliziert.
