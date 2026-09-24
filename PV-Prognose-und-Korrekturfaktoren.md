@@ -193,8 +193,3 @@ Forecast.Solar wird bevorzugt über cURL abgerufen. Dadurch werden HTTPS-, DNS-,
 
 ### 1.9.21 – Forecast.Solar Rate-Limit-Schutz
 Forecast.Solar-Ergebnisse werden pro PV-Fläche mindestens 15 Minuten wiederverwendet; auch manuelle Gesamtaktualisierungen lösen innerhalb dieser Zeit keinen neuen Forecast.Solar-Request aus. Antwortet Forecast.Solar mit HTTP 429, wird `x-ratelimit-retry-at` gespeichert. Bis zu diesem Zeitpunkt werden keine weiteren Forecast.Solar-Anfragen gesendet. Stattdessen nutzt das Modul vorhandene Flächen-Caches. Nach Ablauf der Sperre darf die nächste reguläre Aktualisierung wieder anfragen.
-
-
-## pvnode-Abruflimit und Cache (v1.9.49)
-
-Für pvnode kann die zur Lizenz passende Anzahl der API-Abrufe pro Tag eingestellt werden (1 bis 144, Standard 1). Der erste tägliche Abruf startet standardmäßig um 03:00 Uhr; Stunde und Minute sind konfigurierbar. Bei mehr als einem Abruf pro Tag verteilt das Modul die erlaubten Abrufe gleichmäßig über 24 Stunden ab diesem Startzeitpunkt. Zwischen den erlaubten Abruf-Slots wird keine pvnode-API-Anfrage gesendet, sondern ausschließlich die zuletzt erfolgreich gespeicherte pvnode-Prognose aus dem internen Cache verwendet. Auch bei häufigeren Modul- oder Prognose-Aktualisierungen wird dadurch kein zusätzlicher pvnode-Aufruf ausgelöst.
