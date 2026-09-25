@@ -122,3 +122,11 @@ Außerdem prüft `Control()` geplante Preisslots jetzt vor der zusätzlichen akt
 Bei der Preis-Einspeisung wird die theoretische Batterie-/Wechselrichterleistung nicht mehr 1:1 als mögliche Netzeinspeisung angesetzt. Für den jeweiligen Zeitpunkt wird das gelernte stündliche Lastprofil abgezogen. Zusätzlich werden die konfigurierte maximale Entladeleistung und die effektive Netzeinspeisegrenze berücksichtigt.
 
 Während einer aktiven Einspeisung bleibt die tatsächlich am Netzanschluss gemessene exportierte Energie maßgeblich. Alle 5 Minuten wird aus der noch fehlenden Zielenergie und dem Lastprofil eine neue Restlaufzeit berechnet. Die AlphaESS Dispatch Time wird auf diese Restlaufzeit zuzüglich 30 % Sicherheitsreserve gesetzt.
+
+## Einspeise-Statistik
+
+Die Einspeise-Statistik erfasst ausschließlich Einspeisungen, die durch ein Preis-Einspeisefenster der **Einspeiseautomatik** gestartet wurden. Entladungen zur PV-Speicherfreihaltung bzw. zum PV-Abregelungsschutz werden nicht in dieser Statistik gezählt.
+
+Für jedes abgeschlossene Preis-Einspeisefenster wird die tatsächlich über die konfigurierte Netzbezugs-/Netzeinspeisungsvariable gemessene Einspeiseenergie gespeichert. Zusätzlich werden Zeitraum, Zielenergie, Tarif und der daraus berechnete Erlös festgehalten.
+
+Die HTML-Anzeige enthält Summen für Heute, Monat, Jahr und Gesamt sowie ein Highcharts-Balkendiagramm der Einspeisefenster der letzten 30 Tage. Ein Balken entspricht der tatsächlich gemessenen Einspeisemenge eines Einspeisefensters. Der Tooltip zeigt Zeitraum, kWh, Erlös und Tarif.
