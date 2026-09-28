@@ -129,4 +129,34 @@ Die Einspeise-Statistik erfasst ausschließlich Einspeisungen, die durch ein Pre
 
 Für jedes abgeschlossene Preis-Einspeisefenster wird die tatsächlich über die konfigurierte Netzbezugs-/Netzeinspeisungsvariable gemessene Einspeiseenergie gespeichert. Zusätzlich werden Zeitraum, Zielenergie, Tarif und der daraus berechnete Erlös festgehalten.
 
-Die HTML-Anzeige enthält Summen für Heute, Monat, Jahr und Gesamt sowie ein Highcharts-Balkendiagramm der Einspeisefenster der letzten 30 Tage. Ein Balken entspricht der tatsächlich gemessenen Einspeisemenge eines Einspeisefensters. Der Tooltip zeigt Zeitraum, kWh, Erlös und Tarif.
+Die Anzeige ist ein reines Highcharts-Diagramm ohne zusätzliche Statistik-Tabelle. Ab Version 1.9.75 wird monatsweise nach Kalendertagen dargestellt: Der blaue Balken zeigt die tatsächlich gemessene Einspeiseenergie des jeweiligen Tages in kWh, der gelbe transparente Balken den damit erzielten Erlös in Euro. Der Erlös besitzt eine eigene €-Achse. Mehrere Preis-Einspeisefenster eines Tages werden zu einem Tageswert zusammengefasst. Der Tooltip zeigt Datum, Ist-Einspeisung, Erlös, energiegewichteten Durchschnittstarif, Anzahl der Einspeisefenster und – sofern vorhanden – die geplante Energiemenge. Mit den Pfeilen wird monatsweise geblättert; `Heute` springt zum aktuellen Monat. Unter dem Diagramm stehen kompakt die Summen für den ausgewählten Monat, das ausgewählte Jahr und Gesamt. PV-Abregelungsschutz bzw. Speicherfreihaltung wird weder in den Balken noch in den Summen berücksichtigt.
+
+### 1.9.74 – Highcharts-Initialisierung Einspeise-Statistik
+
+Die Einspeise-Statistik verwendet denselben robusten Initialisierungsweg wie die bestehenden PV- und Lastprofil-Diagramme. Bei einem noch nicht vollständig aufgebauten HTMLBox-DOM wird die Initialisierung kurz verzögert erneut versucht. Laufzeitfehler werden sichtbar im Diagrammbereich ausgegeben.
+
+
+### 1.9.75 – Monatsansicht der Einspeise-Statistik
+
+Die Einspeise-Statistik zeigt jetzt die Tage des ausgewählten Monats. Blau = tatsächlich eingespeiste Energie der Einspeiseautomatik in kWh, transparentes Gelb = tatsächlich erzielter Erlös in Euro. Die Monatsnavigation entspricht den übrigen Diagrammen: linker Pfeil, Monatsbezeichnung, rechter Pfeil und `Heute`. Der aktuelle Monat wird mit `– Heute` gekennzeichnet. Die bestehende Historie wird weiterverwendet und lediglich tagesweise aggregiert.
+
+
+### 1.9.76 – Zentrale Einspeisepreis-Sperre und Einspeisefaktor
+
+Die bisherige Laufzeitvariable `Mindestpreis notwendige Speicherfreihaltung` heißt jetzt **Mindestpreis Einspeisung** und ist die zentrale Preisuntergrenze für jede Netzeinspeisung. Preis-Einspeiseautomatik und PV-Abregelungsschutz dürfen bei einem Tarif unterhalb dieser Grenze nicht einspeisen; entsprechende Preisfenster werden bereits im Vorausplan ausgeschlossen.
+
+Neu kann in der Konfiguration eine **Variable Einspeisefaktor (%)** gewählt werden. Bei Beginn einer Preissperre wird ihr aktueller Wert gespeichert und die Variable auf `0 %` gesetzt. Nach Ende der Sperre wird der gespeicherte Wert wiederhergestellt. Außerhalb einer Sperre werden manuelle Änderungen als neuer Rückstellwert übernommen.
+
+In der Einspeise-Statistik liegt der transparente gelbe Erlös-Balken jetzt vor dem blauen Energie-Balken. Beim Überfahren einer Serie wird die jeweils andere Serie abgeblendet; beim Verlassen werden beide wieder normal dargestellt.
+
+## Verbindlicher Einspeiseplan ab 1.9.81
+
+Sobald ein zukünftiges Einspeisefenster geplant und angezeigt wurde, bleibt dieses Fenster bis zur Ausführung verbindlich. Normale spätere Prognose- oder Plan-Neuberechnungen dürfen es nicht mehr entfernen oder verschieben.
+
+Für jedes Einspeisefenster wird der bei der Planung erwartete Batterie-SoC am Start gespeichert. Beim tatsächlichen Start gilt:
+
+- Ist-SoC bis 5 Prozentpunkte unter Erwartung: geplante Einspeisemenge unverändert ausführen.
+- Ist-SoC mehr als 5 Prozentpunkte unter Erwartung: Einspeisung trotzdem starten, Zielenergie entsprechend der fehlenden Batterieenergie reduzieren.
+- Ist-SoC höher als erwartet: keine automatische Vergrößerung der geplanten Einspeisemenge.
+
+Beispiel: Erwartet sind 80 % SoC. Bei 75 % oder mehr wird unverändert ausgeführt. Bei 70 % wird die Zielenergie reduziert. Mindest-SoC, Mindestpreis-Sperre und technische Schutzfunktionen haben weiterhin Vorrang.

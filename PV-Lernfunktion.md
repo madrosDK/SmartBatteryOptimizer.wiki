@@ -76,6 +76,16 @@ Dafür stehen folgende Einstellungen zur Verfügung:
 
 Bei 10.000 W Grenze und 500 W Toleranz wird ab **9.500 W** das Speichern neuer Auto-Faktor-Messpunkte pausiert. Der bisher gelernte Faktor bleibt unverändert. Im Status erscheint der Hinweis `Lernen pausiert – Einspeisebegrenzung aktiv`.
 
+### Einspeisefaktor 0 %
+
+Ab Version 1.9.77 ist auch die konfigurierte **Variable Einspeisefaktor (%)** eine harte Kalibriersperre. Steht sie auf `0 %`, ist die reale PV-Erzeugung durch die Einspeisefreigabe begrenzt und darf deshalb nicht mit der theoretischen Prognose verglichen werden. In diesem Zustand werden keine neuen Kalibrierintervalle gespeichert. Bei einer automatischen Preissperre durch **Mindestpreis Einspeisung** gilt dieselbe Regel.
+
+Beginn und Ende solcher Sperrzeiten werden intern protokolliert. Beim Ende einer Sperre wird der Integrationsstartpunkt verworfen und neu gesetzt, sodass kein Energieintervall ueber eine gesperrte Zeit hinweg in die Kalibrierung gelangt.
+
+### Kalibrierdaten gezielt bereinigen
+
+Ab Version 1.9.78 oeffnet **PV-Kalibrierdaten loeschen ...** einen Dialog. Dort werden Datum sowie Von- und Bis-Zeit direkt fuer den Loeschvorgang ausgewaehlt. Datum ist auf heute, Von auf 00:00 und Bis auf die aktuelle Uhrzeit vorbelegt. Die Bereinigung betrifft nur die PV-Kalibrierung, nicht Lastprofil, Nachtverbrauch oder Prognoseanbieter-Historie. Nach dem Loeschen werden Gesamt- und Stundenfaktoren aus den verbleibenden gueltigen Intervallen neu berechnet.
+
 
 ## PV-Kalibrierung / Auto-Faktoren zurücksetzen
 
@@ -98,3 +108,17 @@ Die PV-Kalibrierung und die Diagnose-HTMLBox werden alle 30 Sekunden aus lokalen
 
 ### 1.9.28 – Mehrheitsbasierte Abregelung
 Die PV-Lernsperre wertet ein rollendes 2-Minuten-Fenster aus. Standardmäßig schaltet sie bei mindestens 75 % Messwerten an/über der Sperrschwelle ein und bei mindestens 75 % Messwerten darunter wieder aus. Der Prozentsatz ist konfigurierbar. Bei Aktivierung werden ausschließlich der Sperrzeitraum sowie zwei Minuten vor dem ersten hohen Messwert verworfen; nach Freigabe werden neue Werte sofort wieder zur Kalibrierung verwendet.
+
+
+### 1.9.79 – Zeitreihen im IP-Symcon Archiv
+PV-Kalibrierung und Einspeise-Statistik verwenden ab 1.9.79 das **IP-Symcon Archive Control** als primären Langzeitspeicher. Für jede PV-Fläche legt das Modul versteckte archivierte Variablen für **Prognoseleistung** und **Istleistung** an. Gesperrte Kalibrierzeiten (Abregelung oder Einspeisefaktor 0 %) werden mit 0 W geführt und beeinflussen dadurch den Energievergleich nicht. Stunden-, Tages- und Saisonwerte können aus dem Archiv neu aufgebaut werden.
+
+Beim ersten Start von 1.9.79 werden die vorhandenen Kalibrierdaten automatisch übernommen. Aktuelle Energieintervalle werden zeitlich übertragen; bereits saisonal verdichtete Altwerte werden unter Erhalt von Gesamtenergie, Ist/Prognose-Verhältnis, Stundenbezug und Lerntagen in die Archivstruktur migriert. Die alten JSON-Werte bleiben als Sicherheitskopie bestehen.
+
+Auch die Preis-Einspeiseautomatik schreibt abgeschlossene Einspeisefenster in eigene archivierte Variablen (kWh, Erlös, Planmenge und Fensterzähler). Das Monats-Highcharts liest diese Historie anschließend aus dem Archiv. Die Statusvariable **Archiv-Datenspeicher** zeigt den Migrations-/Archivstatus.
+
+Die Funktion **PV-Kalibrierdaten löschen ...** löscht den ausgewählten Zeitraum jetzt direkt aus den archivierten PV-Zeitreihen und reaggregiert die betroffenen Variablen. **PV-Kalibrierung zurücksetzen** leert die PV-Lernarchive vollständig; die Einspeise-Statistik wird dabei nicht gelöscht.
+
+
+### 1.9.80 – Korrektur der Open-Meteo-Stundenlage
+Da Open-Meteo die Globalstrahlung als Mittelwert der vorhergehenden Stunde liefert, wird der Zeitstempel vor der Kalibrierung um eine Stunde auf den Intervallbeginn normalisiert. Vorhandene Lerndaten bleiben erhalten: die archivierte Prognose-Zeitreihe wird einmalig aus der Sicherheitskopie mit korrigierter Stundenlage neu aufgebaut, während die Ist-Zeitreihe unverändert bleibt. Alte Provider-Gewichte werden zurückgesetzt und auf der korrigierten Zeitbasis neu gelernt.

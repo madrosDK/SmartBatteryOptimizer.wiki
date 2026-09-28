@@ -46,7 +46,7 @@ Die Darstellung wird auf drei HTMLBox-Variablen verteilt:
 - **Börsenpreis Diagramm** – ausschließlich das Highcharts-Preisdiagramm bzw. die HTML/CSS-Fallback-Grafik.
 - **Einspeiseplan** – Preistabelle, geplante Leistung/Energie sowie PV-Flächen und Kalibrierinformationen.
 
-Im Highcharts-Diagramm werden alle Beschriftungen in **Tahoma** und **weiß** dargestellt. Zusätzlich steht die jeweilige effektive Einspeisevergütung in **ct** direkt über dem Balken.
+Im Highcharts-Diagramm werden alle Beschriftungen **weiß** dargestellt. Bevorzugt wird **Tahoma**; auf iPhone/iPad und anderen Geräten ohne Tahoma wird automatisch eine passende Systemschrift verwendet. Zusätzlich steht die jeweilige effektive Einspeisevergütung in **ct** direkt über dem Balken.
 
 
 ## Highcharts-Verfügbarkeit ab Version 1.2.3
@@ -63,7 +63,7 @@ Diagramm und Preistabelle zeigen rollierend die **nächsten 24 Stunden**, soweit
 
 ## Viertelstundenanzeige
 
-Das Preisdiagramm zeigt die nächsten 24 Stunden im 15-Minuten-Raster. Bei Stundenpreisen haben jeweils vier aufeinanderfolgende Balken denselben Preis. Bei einer Datenquelle mit echten Viertelstundenpreisen können alle vier Werte unterschiedlich sein. Das Diagramm ist horizontal scrollbar, damit Preisbeschriftung und Tahoma-Schrift auch bei bis zu 96 Viertelstunden lesbar bleiben.
+Das Preisdiagramm zeigt die nächsten 24 Stunden im 15-Minuten-Raster. Bei Stundenpreisen haben jeweils vier aufeinanderfolgende Balken denselben Preis. Bei einer Datenquelle mit echten Viertelstundenpreisen können alle vier Werte unterschiedlich sein. Das Diagramm ist horizontal scrollbar, damit die Preisbeschriftung auch bei bis zu 96 Viertelstunden lesbar bleibt.
 
 
 ## Änderungen v1.3.1

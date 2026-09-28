@@ -138,6 +138,18 @@ Es gibt nur ein Auswahlfeld:
 
 Die Felder **Faktor bei positivem Marktpreis**, **Faktor bei negativem Marktpreis** und **fixer Auf-/Abschlag** wirken ausschließlich bei „Benutzerdefiniert“. Die JSON-Preisvariable wird ausschließlich bei „Eigene JSON-Quelle“ verwendet.
 
+
+### Mindestpreis Einspeisung
+Zentrale Preisuntergrenze für **jede Netzeinspeisung**. Liegt der aktuell gültige berechnete Einspeisetarif unter diesem Wert, wird keine Einspeisung freigegeben. Das gilt sowohl für die Preis-Einspeiseautomatik als auch für PV-Speicherfreihaltung bzw. PV-Abregelungsschutz. Preisperioden unterhalb der Grenze werden bereits bei der Vorausplanung ausgeschlossen. Bei `0,00 ct/kWh` ist ein Tarif von exakt `0,00` noch erlaubt; gesperrt wird erst bei Werten `< 0,00`.
+
+### Variable Einspeisefaktor (%)
+Optionale numerische IP-Symcon-Variable, die den maximal zulässigen Einspeiseanteil der PV-Anlage in Prozent steuert. Beispiel: `43 %` bei einer 23-kW-Anlage. Vor einer Preissperre merkt sich SmartBatteryOptimizer den aktuellen Wert, setzt die Variable während der Sperre auf `0 %` und stellt den gemerkten Wert nach Ende der Sperre wieder her. Änderungen des Einspeisefaktors außerhalb einer Preissperre werden als neuer Rückstellwert übernommen.
+
+Ab Version 1.9.77 sperrt ein Wert von `0 %` gleichzeitig die PV-Autokalibrierung. Dadurch werden absichtlich begrenzte PV-Istwerte nicht als Prognosefehler gelernt.
+
+### PV-Kalibrierdaten Zeitraum bereinigen
+Ab Version 1.9.78 gibt es keine dauerhaft sichtbaren Felder fuer Datum/Von/Bis mehr. **PV-Kalibrierdaten loeschen ...** oeffnet einen Dialog, in dem Datum sowie Von- und Bis-Zeit direkt fuer den jeweiligen Loeschvorgang gewaehlt werden. Datum ist auf heute, Von auf 00:00 und Bis auf die aktuelle Uhrzeit vorbelegt. Erst **Loeschen** entfernt die ueberlappenden Kalibrierintervalle; danach werden die Auto-Faktoren sofort aus den verbleibenden Daten neu berechnet.
+
 ## Automatik
 
 ### Einspeiseautomatik
@@ -213,3 +225,11 @@ Im Automatikmodus verschwinden die manuellen Felder aus der Konfiguration. Wird 
 
 ### Datenexport
 Über **Gespeicherte Modul-Daten als JSON exportieren** werden alle internen Lern-, Kalibrierungs-, Prognose-, Cache-, Preis-, Plan- und Statusattribute sowie die aktuellen Modulvariablen in eine JSON-Datei geschrieben. Die Datei liegt unter `user/SmartBatteryOptimizer/` im IP-Symcon-Kernelverzeichnis. API-Schlüssel werden nicht exportiert. Historische Rohwerte der referenzierten IP-Symcon-Variablen bleiben im normalen IP-Symcon-Archiv und werden nicht dupliziert.
+
+
+## Archiv-Datenspeicher ab 1.9.79
+Für PV-Kalibrierung und Einspeise-Statistik ist keine externe Datei mehr erforderlich. Das Modul erzeugt automatisch archivierte Hilfsvariablen unterhalb der Instanz und aktiviert deren Logging im vorhandenen IP-Symcon Archive Control. Die Hilfsvariablen sind im Objektbaum ausgeblendet; der Status **Archiv-Datenspeicher** bleibt sichtbar. Beim Update werden vorhandene JSON-Lerndaten einmalig automatisch übernommen.
+
+
+## Darstellung auf Windows, iPhone und iPad ab 1.9.80
+Die HTML- und Highcharts-Ausgaben verwenden einen gemeinsamen Schrift-Fallback. Windows nutzt bevorzugt Tahoma. Ist Tahoma auf einem Gerät nicht vorhanden – insbesondere auf iPhone/iPad – verwendet die Oberfläche automatisch Arial bzw. die native Apple-Systemschrift. Es ist keine zusätzliche Schriftinstallation erforderlich.

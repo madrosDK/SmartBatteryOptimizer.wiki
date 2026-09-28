@@ -193,3 +193,9 @@ Forecast.Solar wird bevorzugt über cURL abgerufen. Dadurch werden HTTPS-, DNS-,
 
 ### 1.9.21 – Forecast.Solar Rate-Limit-Schutz
 Forecast.Solar-Ergebnisse werden pro PV-Fläche mindestens 15 Minuten wiederverwendet; auch manuelle Gesamtaktualisierungen lösen innerhalb dieser Zeit keinen neuen Forecast.Solar-Request aus. Antwortet Forecast.Solar mit HTTP 429, wird `x-ratelimit-retry-at` gespeichert. Bis zu diesem Zeitpunkt werden keine weiteren Forecast.Solar-Anfragen gesendet. Stattdessen nutzt das Modul vorhandene Flächen-Caches. Nach Ablauf der Sperre darf die nächste reguläre Aktualisierung wieder anfragen.
+
+
+## Open-Meteo Stundenintervall ab 1.9.80
+Open-Meteo kennzeichnet `global_tilted_irradiance` mit dem Ende des Mess-/Prognoseintervalls: der Stundenwert ist der Mittelwert der **vorhergehenden Stunde**. SmartBatteryOptimizer zieht deshalb beim Einlesen eine Stunde vom Open-Meteo-Zeitstempel ab. Beispiel: der Open-Meteo-Wert `13:00` wird intern dem Intervall `12:00–13:00` zugeordnet.
+
+Die Normalisierung erfolgt vor der weiteren Verarbeitung und gilt dadurch gleichermaßen für die Open-Meteo-Debuglinie, die kombinierte PV-Prognose, die Quellengewichtung und die PV-Kalibrierung. Beim Update von 1.9.79 wird die archivierte Prognose-Zeitreihe einmalig mit korrigierter Stundenlage neu aufgebaut; die real gemessenen Istwerte werden nicht zeitlich verschoben.
