@@ -1,3 +1,7 @@
+## Rollierender PV-Auto-Faktor (ab 1.9.82)
+
+Bis zum Erreichen des eingestellten Lernzeitraums bleibt der Auto-Faktor 1,000. Danach wird er aus den neuesten N gültigen Lerntagen als Summe Ist / Summe Prognose berechnet und auf Min/Max begrenzt. Mit jedem neuen gültigen Tag fällt der älteste Tag aus dem Fenster. Stundenfaktoren werden nicht mehr angewendet. Da Prognose und Ist im IP-Symcon-Archiv liegen, kann der Faktor bei einer späteren Änderung des Lernzeitraums neu berechnet werden.
+
 # PV-Lernfunktion
 
 ## Zweck
@@ -84,7 +88,7 @@ Beginn und Ende solcher Sperrzeiten werden intern protokolliert. Beim Ende einer
 
 ### Kalibrierdaten gezielt bereinigen
 
-Ab Version 1.9.78 oeffnet **PV-Kalibrierdaten loeschen ...** einen Dialog. Dort werden Datum sowie Von- und Bis-Zeit direkt fuer den Loeschvorgang ausgewaehlt. Datum ist auf heute, Von auf 00:00 und Bis auf die aktuelle Uhrzeit vorbelegt. Die Bereinigung betrifft nur die PV-Kalibrierung, nicht Lastprofil, Nachtverbrauch oder Prognoseanbieter-Historie. Nach dem Loeschen werden Gesamt- und Stundenfaktoren aus den verbleibenden gueltigen Intervallen neu berechnet.
+Ab Version 1.9.78 oeffnet **PV-Kalibrierdaten loeschen ...** einen Dialog. Dort werden Datum sowie Von- und Bis-Zeit direkt fuer den Loeschvorgang ausgewaehlt. Datum ist auf heute, Von auf 00:00 und Bis auf die aktuelle Uhrzeit vorbelegt. Die Bereinigung betrifft nur die PV-Kalibrierung, nicht Lastprofil, Nachtverbrauch oder Prognoseanbieter-Historie. Nach dem Loeschen werden saisonale PV-Auto-Faktoren aus den verbleibenden gueltigen Intervallen neu berechnet.
 
 
 ## PV-Kalibrierung / Auto-Faktoren zurücksetzen
@@ -115,10 +119,18 @@ PV-Kalibrierung und Einspeise-Statistik verwenden ab 1.9.79 das **IP-Symcon Arch
 
 Beim ersten Start von 1.9.79 werden die vorhandenen Kalibrierdaten automatisch übernommen. Aktuelle Energieintervalle werden zeitlich übertragen; bereits saisonal verdichtete Altwerte werden unter Erhalt von Gesamtenergie, Ist/Prognose-Verhältnis, Stundenbezug und Lerntagen in die Archivstruktur migriert. Die alten JSON-Werte bleiben als Sicherheitskopie bestehen.
 
-Auch die Preis-Einspeiseautomatik schreibt abgeschlossene Einspeisefenster in eigene archivierte Variablen (kWh, Erlös, Planmenge und Fensterzähler). Das Monats-Highcharts liest diese Historie anschließend aus dem Archiv. Die Statusvariable **Archiv-Datenspeicher** zeigt den Migrations-/Archivstatus.
+Abgeschlossene Einspeiseautomatik-Läufe werden ausschließlich in `FeedInStatisticsJSON` gespeichert. Die reale Gesamt-Netzeinspeisung und die Erlösberechnung verwenden weiterhin die echten Messarchive sowie die interne Tarif-Zeitreihe. Zusätzliche Einspeise-Hilfsvariablen im IP-Symcon-Archiv werden nicht mehr angelegt.
 
 Die Funktion **PV-Kalibrierdaten löschen ...** löscht den ausgewählten Zeitraum jetzt direkt aus den archivierten PV-Zeitreihen und reaggregiert die betroffenen Variablen. **PV-Kalibrierung zurücksetzen** leert die PV-Lernarchive vollständig; die Einspeise-Statistik wird dabei nicht gelöscht.
 
 
 ### 1.9.80 – Korrektur der Open-Meteo-Stundenlage
 Da Open-Meteo die Globalstrahlung als Mittelwert der vorhergehenden Stunde liefert, wird der Zeitstempel vor der Kalibrierung um eine Stunde auf den Intervallbeginn normalisiert. Vorhandene Lerndaten bleiben erhalten: die archivierte Prognose-Zeitreihe wird einmalig aus der Sicherheitskopie mit korrigierter Stundenlage neu aufgebaut, während die Ist-Zeitreihe unverändert bleibt. Alte Provider-Gewichte werden zurückgesetzt und auf der korrigierten Zeitbasis neu gelernt.
+
+## Kalibrierung ab v1.9.83
+Für jede PV-Fläche wird die Prognose je Stunde als Energie in kWh archiviert. Die Ist-Energie derselben Stunde wird direkt aus den im Bereich **PV-Flächen** zugewiesenen PV-String-Variablen (PV String 1 bis 3) des IP-Symcon-Archivs berechnet. Das Modul stellt sicher, dass für diese Variablen Archiv-Logging aktiv ist. Stunden mit einer Kalibriersperre werden ausgeschlossen; die übrigen Stunden bleiben gültig. Aus den gültigen Stunden des rollierenden Lernzeitraums wird ein saisonaler Auto-Faktor berechnet. Bis der Lernzeitraum erstmals erreicht ist, bleibt der Faktor 1,000. Stundenfaktoren werden nicht mehr verwendet.
+
+
+## Kalibrierarchiv ab v1.9.84
+
+Je PV-Fläche wird für jede verfügbare Prognosestunde genau ein kWh-Wert archiviert. Die Ist-Energie wird für dasselbe Stundenfenster direkt aus den in der PV-Fläche zugeordneten PV-String-Variablen berechnet. Stunden ohne Prognosewert sowie gesperrte Kalibrierintervalle werden nicht gewertet. Die laufende Stunde wird nicht nachträglich überschrieben; zukünftige Stunden dürfen durch einen neueren Forecast aktualisiert werden.

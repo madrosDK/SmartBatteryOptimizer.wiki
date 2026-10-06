@@ -199,3 +199,26 @@ Forecast.Solar-Ergebnisse werden pro PV-Fläche mindestens 15 Minuten wiederverw
 Open-Meteo kennzeichnet `global_tilted_irradiance` mit dem Ende des Mess-/Prognoseintervalls: der Stundenwert ist der Mittelwert der **vorhergehenden Stunde**. SmartBatteryOptimizer zieht deshalb beim Einlesen eine Stunde vom Open-Meteo-Zeitstempel ab. Beispiel: der Open-Meteo-Wert `13:00` wird intern dem Intervall `12:00–13:00` zugeordnet.
 
 Die Normalisierung erfolgt vor der weiteren Verarbeitung und gilt dadurch gleichermaßen für die Open-Meteo-Debuglinie, die kombinierte PV-Prognose, die Quellengewichtung und die PV-Kalibrierung. Beim Update von 1.9.79 wird die archivierte Prognose-Zeitreihe einmalig mit korrigierter Stundenlage neu aufgebaut; die real gemessenen Istwerte werden nicht zeitlich verschoben.
+
+## pvnode-Flächen ab v1.9.85
+Bei pvnode V2 fordert das Modul zusätzlich die Gruppe `strings` an. Sind in der pvnode-Site mehrere Solarflächen vorhanden und entspricht deren Anzahl eindeutig den aktiven PV-Flächen im SmartBatteryOptimizer, werden die pvnode-Flächen getrennt verarbeitet. Die Reihenfolge der pvnode-`string_index` wird der Reihenfolge der aktiven SBO-PV-Flächen zugeordnet. Dadurch stehen Haus und Nebengebäude getrennt für Anbieteranzeige, Prognosemix und Kalibrierung zur Verfügung. Bei nicht eindeutiger Anzahl bleibt nur die Standort-Gesamtprognose verfügbar; es wird keine künstliche Verteilung berechnet.
+
+
+## Lernphase ab v1.9.86
+Bereits ab dem ersten gültigen abgeschlossenen Stundenpaar wird der aktuell berechnete Faktor angezeigt. Er dient während der Lernphase nur zur Kontrolle. Auf die Prognose wird weiterhin Faktor 1,000 angewendet, bis der konfigurierte Lernzeitraum vollständig erreicht ist.
+
+
+## pvnode string_id-Zuordnung ab v1.9.89
+Jeder aktiven PV-Fläche kann die stabile pvnode-`string_id` zugeordnet werden. Das Modul gruppiert `strings[]` nach `string_id`, integriert die 15-Minuten-Leistungswerte zu kWh und verwendet diese Zeitreihe direkt für die jeweilige Fläche. Fehlt `values[].pv_power`, wird die Standort-Gesamtprognose aus der Summe aller gelieferten Strings aufgebaut. Ist noch keine `string_id` eingetragen, dient `string_index` nur als abwärtskompatibler Fallback.
+## Darstellung vergangener Prognosestunden
+
+Für vollständig vergangene Stunden werden die Prognosewerte gemeinsam eingefroren. Dadurch stammen die Debug-Linien der einzelnen Anbieter und der blaue Balken „PV-Prognose kombiniert“ aus demselben Prognosestand. Die aktuelle Stunde und zukünftige Stunden werden weiterhin bei neuen Prognoseabrufen aktualisiert.
+
+
+
+### Provider-Cache
+Open-Meteo und Forecast.Solar werden im Normalbetrieb je PV-Fläche maximal einmal pro Stunde extern abgefragt. pvnode nutzt weiterhin das konfigurierte Tageslimit (typisch ein Abruf pro Tag). Der Force-Refresh für Prognoseanbieter umgeht die PV-Provider-Caches bewusst.
+
+
+### Forecast.Solar Plausibilitätsprüfung
+Liefert Forecast.Solar für morgen praktisch 0 kWh, während mindestens eine andere aktive Prognosequelle gleichzeitig eine deutlich positive Prognose liefert, wird Forecast.Solar für diesen Prognosetag vorübergehend aus der Gewichtung genommen. Sobald wieder plausible Daten vorliegen, wird die Quelle automatisch wieder normal berücksichtigt.

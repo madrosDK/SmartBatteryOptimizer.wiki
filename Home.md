@@ -1,6 +1,6 @@
 # SmartBatteryOptimizer – Dokumentation
 
-SmartBatteryOptimizer optimiert die Batterieeinspeisung anhand von Börsenpreisen, PV-Prognose, verfügbarem Speicherinhalt und gelerntem Nachtverbrauch.
+SmartBatteryOptimizer optimiert die Batterieeinspeisung anhand von Börsenpreisen, PV-Prognose, verfügbarem Speicherinhalt und gelerntem stündlichem Lastprofil.
 
 ## Dokumentation
 
@@ -10,7 +10,7 @@ SmartBatteryOptimizer optimiert die Batterieeinspeisung anhand von Börsenpreise
 - [[Batterie-und-Einspeiseplanung]] – Reserve, verfügbare Energie und Preisfenster
 - [[Boersenpreise-und-Diagramm]] – Balkendiagramm der Börsenpreise und markierte Einspeisefenster
 
-> Empfehlung: Die automatische Einspeisung erst aktivieren, wenn PV-Prognose, Nachtverbrauch und Batterie-Steuerung geprüft wurden.
+> Empfehlung: Die automatische Einspeisung erst aktivieren, wenn PV-Prognose, Lastprofil und Batterie-Steuerung geprüft wurden.
 
 
 ### Aktualisierungsintervalle (v1.4.9)

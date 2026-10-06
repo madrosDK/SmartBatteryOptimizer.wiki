@@ -1,5 +1,10 @@
 # Batterie und Einspeiseplanung
 
+
+## Einheitliche Verbrauchsbasis ab 1.10.61
+
+Nachtreserve, Verbrauch während der PV-Zeit und übriger Tagesverbrauch werden ausschließlich aus dem gelernten stündlichen Lastprofil berechnet. Das Nachtfenster bestimmt nur noch, welche Stundenanteile zur Nachtreserve gehören. Einen separaten Nachtverbrauch-Lernwert gibt es in der Planung nicht mehr. Der Sicherheitsaufschlag auf die Verbrauchsprognose wird einmal auf das gemeinsame Stundenprofil angewendet; ein zusätzlicher Nacht-Sicherheitsaufschlag entfällt.
+
 ## Grundidee
 
 Das Modul soll nicht einfach beim höchsten Preis den gesamten Speicher entladen. Zuerst wird Energie für Mindest-SoC, erwarteten Nachtverbrauch und Sicherheitsreserven zurückgehalten. Nur die darüber hinaus verfügbare Energie wird auf attraktive Preisfenster verteilt.
@@ -109,7 +114,7 @@ Bei einem echten Versionswechsel des Moduls wird nach `ApplyChanges()` automatis
 Im Konfigurationsformular gibt es zusätzlich den Button `ALLES AKTUALISIEREN`. Er startet denselben vollständigen Ablauf jederzeit manuell und läuft über einen Worker-Timer, damit der Button nicht auf externe Provider warten muss. Der Fortschritt und der Abschluss werden in `Letzte manuelle Aktion` angezeigt.
 
 ### 1.9.14 – Aktualisieren ohne erneutes Archiv-Lernen
-Der automatische Lauf nach einem Modulupdate und der Button `ALLES AKTUALISIEREN` lernen Nachtverbrauch und Verbrauchsprofil nicht mehr neu aus dem Archiv. Die bereits gespeicherten Lernwerte bleiben unverändert. Aktualisiert werden die aktuellen externen Daten/Preise, die daraus abhängige aktuelle Planung sowie alle Werte, HTMLBoxen und Highcharts-Anzeigen. Die separaten Buttons `Nur Nachtverbrauch neu lernen` und `Verbrauchsprofil neu lernen` bleiben die einzigen manuellen Funktionen, die diese Lernwerte gezielt neu aus dem Archiv bestimmen.
+Der automatische Lauf nach einem Modulupdate und der Button `ALLES AKTUALISIEREN` lernen Nachtverbrauch und Verbrauchsprofil nicht mehr neu aus dem Archiv. Die bereits gespeicherten Lernwerte bleiben unverändert. Aktualisiert werden die aktuellen externen Daten/Preise, die daraus abhängige aktuelle Planung sowie alle Werte, HTMLBoxen und Highcharts-Anzeigen. Die separaten Funktionen `Nur Nachtverbrauch neu lernen` und `Lastprofil neu berechnen (inkl. Archiv)` bleiben die manuellen Funktionen, die diese Lernwerte gezielt neu aus dem Archiv bestimmen.
 
 ### 1.9.17 – Reale Netzeinspeisemenge steuert die Batterieeinspeisung
 Die Preis-Einspeiseautomatik beendet einen geplanten Verkauf nicht mehr ausschließlich anhand `MaxDischargePowerW × Zeit`. Die im Plan vorgesehene Energie wird als Zielmenge gespeichert und während der Ausführung aus der bereits vorhandenen Variable `PVCalibrationFeedInVariable` gemessen. Bei einer typischen Netzbezug-Variable mit negativer Einspeisung muss `PVCalibrationFeedInInvert` aktiviert sein. Hausverbrauch wird dadurch automatisch berücksichtigt: 20 kW Batterieentladung bei 3 kW Hausverbrauch ergeben nur etwa 17 kW gemessene Netzeinspeisung. Die Automatik läuft weiter, bis die geplante Netzenergie erreicht ist, Mindest-SoC oder Nachtende greifen. Der AlphaESS-Time-Wert dient währenddessen nur als 120-s-Watchdog und wird vom 1-Minuten-Control erneuert.
@@ -117,11 +122,25 @@ Die Preis-Einspeiseautomatik beendet einen geplanten Verkauf nicht mehr ausschli
 Außerdem prüft `Control()` geplante Preisslots jetzt vor der zusätzlichen aktuellen Tag/Nacht-Verzweigung. Der Einspeiseplan ist bereits mit denselben Nachtgrenzen erstellt; dadurch kann ein gültiger geplanter Slot am Startzeitpunkt nicht mehr durch eine zweite Tagesprüfung blockiert werden. Neue Variablen zeigen Ziel- und tatsächlich gemessene Einspeisemenge des laufenden Vorgangs.
 
 
-## Einspeiseplanung mit Lastprofil (v1.9.48)
+## Einspeiseplanung mit Lastprofil (v1.10.34)
 
-Bei der Preis-Einspeisung wird die theoretische Batterie-/Wechselrichterleistung nicht mehr 1:1 als mögliche Netzeinspeisung angesetzt. Für den jeweiligen Zeitpunkt wird das gelernte stündliche Lastprofil abgezogen. Zusätzlich werden die konfigurierte maximale Entladeleistung und die effektive Netzeinspeisegrenze berücksichtigt.
+Für die nächtliche Preis-Einspeisung sind zwei Leistungsgrenzen getrennt zu betrachten:
 
-Während einer aktiven Einspeisung bleibt die tatsächlich am Netzanschluss gemessene exportierte Energie maßgeblich. Alle 5 Minuten wird aus der noch fehlenden Zielenergie und dem Lastprofil eine neue Restlaufzeit berechnet. Die AlphaESS Dispatch Time wird auf diese Restlaufzeit zuzüglich 30 % Sicherheitsreserve gesetzt.
+- **Maximale Netzeinspeisung** = gewünschtes Netz-Ziel.
+- **Max. Einspeise-/Entladeleistung** = physische Obergrenze des Batterie-/Wechselrichtersystems.
+
+Der tatsächliche Dispatch wird auf `min(Netz-Ziel, WR-Maximum)` begrenzt. Der erwartete Eigenverbrauch wird **nicht** auf den Dispatch aufgeschlagen.
+
+Für die Planmenge und Laufzeit gilt dagegen: Solange `Netz-Ziel + erwarteter Eigenverbrauch <= WR-Maximum`, wird mit dem vollen Netz-Ziel gerechnet. Erst wenn die Summe die WR-Maximalleistung überschreitet, wird die rechnerisch erreichbare Netzeinspeisung auf `WR-Maximum - erwarteter Eigenverbrauch` reduziert.
+
+Beispiele bei 20 kW WR-Maximum:
+- 10 kW Netz-Ziel + 5 kW erwartete Last => Dispatch 10 kW, rechnerische Netzeinspeisung 10 kW.
+- 20 kW Netz-Ziel + 5 kW erwartete Last => Dispatch 20 kW, rechnerische Netzeinspeisung 15 kW.
+- 18 kW Netz-Ziel + 5 kW erwartete Last => Dispatch 18 kW, rechnerische Netzeinspeisung 15 kW.
+
+Der **Sicherheitsabstand zur Einspeisegrenze** wird bei der Preis-Einspeisung nicht abgezogen. Er gehört weiterhin ausschließlich zum separaten PV-/Netzlimit-Schutz.
+
+Während einer aktiven Einspeisung bleibt die tatsächlich am Netzanschluss gemessene exportierte Energie maßgeblich. Alle 5 Minuten wird die Restlaufzeit aus der fehlenden Zielenergie und der aktuell rechnerisch erreichbaren Netzeinspeisung neu bestimmt.
 
 ## Einspeise-Statistik
 

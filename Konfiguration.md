@@ -1,3 +1,8 @@
+
+## Verbrauchslernen ab Version 1.10.61
+
+Für Verbrauchsprognose und Batterieplanung wird nur noch das gelernte stündliche Lastprofil verwendet. Die früheren Einstellungen **Mindestens gültige Nächte**, **Ersatzwert Nachtverbrauch** und **Sicherheitsaufschlag Nachtverbrauch** sowie der Button **Nur Nachtverbrauch neu lernen** entfallen. Nachtbeginn und Nachtende bleiben konfigurierbar, weil daraus die Nachtreserve zeitanteilig aus dem Lastprofil berechnet wird.
+
 # Konfiguration – alle Einstellungen erklärt
 
 Diese Seite beschreibt, **was in jedes Feld eingetragen werden soll und welchen Einfluss es auf die Berechnung hat**.
@@ -77,7 +82,10 @@ Für die Optimierung anzusetzende Batteriekapazität in kWh. Bei einem 15-kWh-Sp
 Ladezustand, der durch gezielte Börseneinspeisung nicht unterschritten werden soll. Dieser Anteil bleibt als technische/gewünschte Reserve im Speicher.
 
 ### Max. Einspeise-/Entladeleistung
-Maximale geplante Batterieentladeleistung in Watt. Muss zur zulässigen Leistung von Batterie und Wechselrichter passen.
+Physische Obergrenze der Batterie-/Wechselrichter-Entladeleistung in Watt. Dieser Wert begrenzt den tatsächlichen Dispatch und muss zur zulässigen Dauerleistung von Batterie und Wechselrichter passen.
+
+### Maximale Netzeinspeisung
+Gewünschtes Netz-Ziel für die Preis-Einspeiseautomatik und zugleich Grenzwert des PV-/Netzlimit-Schutzes. Ab v1.10.64 wird dieser Wert direkt und ausschließlich aus der Instanzkonfiguration verwendet; die frühere zusätzliche Laufzeitvariable wurde entfernt. Der separate Sicherheitsabstand wird nur beim PV-/Netzlimit-Schutz berücksichtigt.
 
 ### Einspeiseautomatik (Schalter in der Instanz)
 IP-Symcon-Variable/Aktion, über die die externe Batterieeinspeisung freigegeben bzw. beendet wird. Vor Aktivierung der Automatik unbedingt manuell prüfen, welche Werte dein Batteriesystem erwartet.
@@ -172,9 +180,27 @@ Beendet die vom Modul gesteuerte Einspeisung unmittelbar. Diese Funktion ist als
 
 ## Lernendes Verbrauchsprofil
 
-Die bereits konfigurierte **Hausverbrauch Leistung (W)** wird nicht nur für den Nachtverbrauch verwendet, sondern kann zusätzlich als Stundenprofil gelernt werden.
+Die bereits konfigurierte **Hausverbrauch Leistung (W)** wird nicht nur für den Nachtverbrauch verwendet, sondern zusätzlich als stündliches Lastprofil gelernt.
 
-**Verbraucherlasten als Stundenprofil aus dem Archiv lernen** aktiviert diese Funktion. Das Modul wertet die letzten konfigurierten Lerntage aus und bildet für jede Stunde des Tages einen typischen Energieverbrauch. Neuere Tage werden höher gewichtet. Außerdem werden Werktage und Wochenenden beim Prognosetag berücksichtigt.
+**Verbraucherlasten als Stundenprofil aus dem Archiv lernen** aktiviert diese Funktion.
+
+Ab Version **1.10.43** führt das Modul **für jeden Wochentag ein eigenes 24-Stunden-Profil**. Zusätzlich existieren saisonale Stützprofile für Winter, Frühling, Sommer und Herbst. Die Prognose wird zwischen den benachbarten Jahreszeiten weich interpoliert; dadurch entstehen keine harten Sprünge an Saisonwechseln. Neuere Archivtage erhalten eine höhere Gewichtung als sehr alte Werte.
+
+### Autoladungen / Sonderlasten
+
+Das Fahrzeug wird anhand eines deutlichen Leistungsanstiegs gegenüber der unmittelbar vorherigen Grundlast erkannt. Für die Archivsuche werden die Rohwerte der Hausverbrauchsvariable direkt in kleinen Zeitblöcken ausgewertet. Eine erkannte Ladephase wird nur übernommen, wenn sie mindestens die konfigurierbare **Autoladung Mindestdauer** erreicht; Standard sind **20 Minuten**. Dadurch werden kurze Lastspitzen verworfen. Nur der zusätzliche Ladeanteil oberhalb der Grundlast wird aus dem gelernten Grundlastprofil herausgerechnet.
+
+Der originale Verbrauchswert im IP-Symcon-Archiv wird dabei **nicht verändert**. Im Lastprofil-Diagramm wird der normale Ist-Verbrauch gelb dargestellt; der erkannte Autolade-Anteil erscheint separat **orange** darüber. Beide Anteile zusammen entsprechen dem gemessenen Gesamtverbrauch. Nur der orange Zusatzanteil wird beim Lernen des Grundprofils abgezogen.
+
+### Lastprofil neu berechnen (inkl. Archiv)
+
+Der Button wertet alle verfügbaren abgeschlossenen Verbrauchstage im IP-Symcon-Archiv rückwirkend aus. Daraus werden die Wochentags-/Saisonprofile vollständig neu aufgebaut. Erkannte Autoladungen werden dabei erneut mit der aktuellen Erkennung bestimmt und nur vom Lernprofil abgezogen. Der Archivlauf erfolgt in kleinen Blöcken über den bestehenden Modul-Worker, damit die normalen Modul-Timer nicht unnötig lange blockiert werden.
+
+### Lastprofil zurücksetzen
+
+Der Button öffnet eine Sicherheitsabfrage und setzt ausschließlich die intern gelernten Lastprofilwerte zurück. **Archivierte Verbrauchswerte werden nicht gelöscht oder verändert.** Andere Modulbereiche, PV-Lernwerte, Preisarchive und Einspeise-Statistik bleiben ebenfalls unverändert.
+
+Ein Lastprofil-Reset wird bei Modulupdates niemals automatisch ausgeführt.
 
 **Ersatzwert Tagesverbrauch** wird nur verwendet, solange nicht genügend verwertbare Archivtage vorhanden sind.
 
@@ -223,13 +249,62 @@ Beide Abstände sind von 0 bis 360 Minuten einstellbar. Beispiel: Sonnenuntergan
 
 Im Automatikmodus verschwinden die manuellen Felder aus der Konfiguration. Wird die Automatik abgeschaltet, erscheinen stattdessen **Nacht beginnt manuell** und **Nacht endet manuell**. Für historische Lernwerte versucht das Modul, die archivierten Sonnenvariablen zu verwenden.
 
-### Datenexport
-Über **Gespeicherte Modul-Daten als JSON exportieren** werden alle internen Lern-, Kalibrierungs-, Prognose-, Cache-, Preis-, Plan- und Statusattribute sowie die aktuellen Modulvariablen in eine JSON-Datei geschrieben. Die Datei liegt unter `user/SmartBatteryOptimizer/` im IP-Symcon-Kernelverzeichnis. API-Schlüssel werden nicht exportiert. Historische Rohwerte der referenzierten IP-Symcon-Variablen bleiben im normalen IP-Symcon-Archiv und werden nicht dupliziert.
+### Netzeinspeisung Energie (kWh) – für Einspeise-Statistik
+Optionaler kumulativer Energiezähler der realen Netzeinspeisung in kWh. Ist diese Variable gewählt, verwendet die Einspeise-Statistik deren archivierte Zählerdifferenzen als Tages-Gesamteinspeisung. Unterstützt werden fortlaufende Lebenszeitzähler sowie Zähler, die regelmäßig zurückgesetzt werden. Ohne Auswahl wird wie bisher die Netzleistungsvariable in Watt zeitintegriert. Die Archivierung der kWh-Variable wird automatisch aktiviert.
 
-
-## Archiv-Datenspeicher ab 1.9.79
-Für PV-Kalibrierung und Einspeise-Statistik ist keine externe Datei mehr erforderlich. Das Modul erzeugt automatisch archivierte Hilfsvariablen unterhalb der Instanz und aktiviert deren Logging im vorhandenen IP-Symcon Archive Control. Die Hilfsvariablen sind im Objektbaum ausgeblendet; der Status **Archiv-Datenspeicher** bleibt sichtbar. Beim Update werden vorhandene JSON-Lerndaten einmalig automatisch übernommen.
+## Archivnutzung
+Die PV-Kalibrierung nutzt weiterhin versteckte archivierte Hilfsvariablen für Prognose-/Ist-Stundenwerte. Die Einspeiseautomatik verwendet dagegen nur noch `FeedInStatisticsJSON` für abgeschlossene Automatikläufe; reale Einspeisemengen und Erlöse werden aus den echten Mess- und Tarifarchiven abgeleitet. Die früheren sechs Einspeise-Hilfsvariablen und die Statusvariable `Archiv-Datenspeicher` werden nicht mehr verwendet.
 
 
 ## Darstellung auf Windows, iPhone und iPad ab 1.9.80
 Die HTML- und Highcharts-Ausgaben verwenden einen gemeinsamen Schrift-Fallback. Windows nutzt bevorzugt Tahoma. Ist Tahoma auf einem Gerät nicht vorhanden – insbesondere auf iPhone/iPad – verwendet die Oberfläche automatisch Arial bzw. die native Apple-Systemschrift. Es ist keine zusätzliche Schriftinstallation erforderlich.
+
+
+## pvnode API-Rohdatentest
+
+Der Button **pvnode API testen – Rohdaten anzeigen** führt einen separaten Diagnoseabruf mit `include=strings` aus. Angezeigt werden HTTP-Status, Response-Header, der unveränderte Response-Body sowie eine Kurzauswertung der gelieferten `values`- und `strings`-Daten. Der API-Key wird nicht ausgegeben. Cache, Tageszähler und Prognosedaten werden durch den Test nicht verändert.
+
+
+### Aktualisierungszeitpunkte der Diagramme
+
+Die Diagramme **Verbrauch / gelerntes Lastprofil** und **Einspeise-Statistik** zeigen ab Version 1.10.37 direkt unter dem Titel den Zeitpunkt der letzten HTML-/Datenaktualisierung im Format `TT.MM.JJJJ HH:MM:SS`.
+
+
+### Lastprofil-Diagramm ab 1.10.48
+
+Die Tagesnavigation ist nicht mehr auf sechs vergangene Tage begrenzt. Sie verwendet das konfigurierte Verbrauchs-Lernfenster (maximal 90 Tage) und beginnt bei kürzerem Datenbestand am tatsächlich gelernten Archivbeginn. Blau zeigt das reine gelernte Grundprofil **ohne** den zusätzlichen Planungs-Sicherheitsaufschlag. Gelb zeigt den normalen Ist-Verbrauch ohne erkannte Autoladung, Orange den separat erkannten Ladeanteil. Die Quellenzeile wird beim Blättern passend zum ausgewählten Wochentag und zur saisonalen Gewichtung aktualisiert.
+
+Bei noch wenigen Vergleichstagen pro Wochentag/Saison wird das individuelle Profil mit dem globalen Stundenprofil stabilisiert. Dadurch kann ein einzelner Sondertag den Tagesverlauf nicht mehr dominieren; mit wachsender Lernhistorie wird der jeweilige Wochentag automatisch stärker gewichtet.
+
+### Autoladung Ladeleistung
+
+Die bekannte Fahrzeug-Ladeleistung ist der zentrale Erkennungs- und Abzugswert. Der Startanstieg muss ungefähr dieser Leistung entsprechen und die Gesamtleistung nach dem Start muss mindestens diesen Wert erreichen. Bei z. B. **7,1 kW** Fahrzeug-Ladeleistung wird ein Anstieg um nur etwa **5 kW** nicht als Autoladung akzeptiert. Nach einer gültigen Erkennung werden konstant die eingestellten 7,1 kW bis zum Ladeende bzw. bis zur maximalen Energie vom Lernverbrauch abgezogen und orange dargestellt. Das Verbrauchsarchiv selbst wird nicht verändert.
+
+
+## Autoladungen nachträglich im Archiv suchen
+
+Mit **Autoladungen im Archiv suchen** werden bereits archivierte Hausverbrauchsdaten rückwirkend mit der aktuell eingestellten Schwelle **Autoladung erkennen ab Hausverbrauch** geprüft. **Autoladung Archiv-Suchzeitraum** legt fest, wie viele abgeschlossene Tage durchsucht werden; `0` bedeutet das gesamte verfügbare Verbrauchsarchiv.
+
+Der Suchlauf arbeitet in einem eigenen Hintergrund-Worker. Erkannte Ladeanteile werden als interne Sonderlast-Markierungen gespeichert, im Lastprofil orange dargestellt und beim Lernen vom normalen Verbrauchsprofil abgezogen. Das originale IP-Symcon-Archiv wird dabei nicht verändert. Nach Abschluss wird das aktuelle Lernfenster automatisch neu gelernt.
+
+
+## Autoladung erkennen
+
+- **Autoladung Plausibilitätsgrenze Gesamtverbrauch**: zusätzliche Plausibilitätsgrenze, Standard 6,5 kW.
+- **Autoladung Mindestanstieg**: Untergrenze für einen relevanten Anstieg, Standard 4,0 kW.
+- **Autoladung typischer Ladeanstieg**: erwartete zusätzliche Fahrzeugleistung, Standard 6,5 kW.
+- **Toleranz typischer Ladeanstieg**: zulässige Abweichung vom typischen Anstieg, Standard ±2,0 kW.
+- **Autoladung Mindestdauer**: Mindestdauer einer Ladephase, Standard 20 Minuten. Kürzere Hochlastspitzen werden verworfen.
+- **Zukünftige Autoladungen automatisch erkennen**: schaltet die automatische Erkennung neuer Ladevorgänge ein oder aus. Die manuelle Archivsuche und bereits gespeicherte Ladeanteile bleiben davon unberührt.
+- Primär wird die Startflanke gegenüber der vorherigen Grundlast erkannt. Danach wird die erhöhte Last bis zum Rückgang Richtung Grundlast verfolgt. Nur der zusätzliche Anteil oberhalb der Grundlast wird als Autoladung behandelt und aus dem Lastprofil entfernt.
+- **Autoladung Archiv-Suchzeitraum**: 0 = gesamtes verfügbares Archiv. Ein Archiv-Suchlauf lernt zusätzlich die typische Ladeleistung, Dauer und Energie bereits erkannter Ladevorgänge für künftige Erkennungen.
+
+
+### Autoladung
+- **Plausibilitätswert / feste Ladeleistung:** bekannte Ladeleistung des Fahrzeugs in kW; nach erkannter Ladephase wird genau dieser Wert bis zum Ladeende abgezogen.
+- **Max. Energie pro Autoladung:** harte Obergrenze pro erkanntem Ladevorgang, Standard 14,4 kWh.
+- **Mindestdauer:** Standard 20 Minuten, um kurze Fremdspitzen auszuschließen.
+
+## Aktuelle Verbrauchsreserve 1.10.61
+
+Die aktuelle Planung verwendet keine eigenständige Nachtverbrauchs-Lernfunktion mehr. Die Nachtreserve wird direkt aus dem Stunden-Lastprofil und dem konfigurierten Nachtfenster integriert. Der Wert **Sicherheitsaufschlag auf gelernte Verbrauchsprognose** ist der einzige allgemeine Verbrauchs-Sicherheitsaufschlag. Frühere Nacht-Fallback-/Nacht-Sicherheitsparameter werden aus Kompatibilitätsgründen intern toleriert, sind aber nicht mehr Teil der Oberfläche oder Berechnung.

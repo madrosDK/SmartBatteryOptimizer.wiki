@@ -101,3 +101,7 @@ Ab Version 1.4.8 zeigt das Börsenpreis-Diagramm direkt unter dem Titel den Zeit
 Es gibt nur noch das Auswahlfeld **Preisquelle / Tarif**. Zur Auswahl stehen **EPEX SPOT AT 60 min**, **aWATTar SUNNY Spot 60min**, **Eigene JSON-Quelle** und **Benutzerdefiniert (Faktoren unten)**. Weitere Portale oder Tarifmodelle können später als zusätzliche Auswahl ergänzt werden.
 
 Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Rohwerte werden bereits vor der Tarifberechnung zu arithmetischen 60-Minuten-Mittelwerten zusammengefasst.
+
+
+### Preis-Cache
+Externe EPEX/smartENERGY-Preise werden für eine Stunde zwischengespeichert. Die interne Optimierung und Planberechnung kann innerhalb dieser Stunde beliebig oft neu laufen, ohne den Preisprovider erneut abzufragen.
