@@ -69,7 +69,7 @@ Das Preisdiagramm zeigt die nächsten 24 Stunden im 15-Minuten-Raster. Bei Stund
 ## Änderungen v1.3.1
 - Preisdiagramm als reine Stunden-Balkengrafik; die Stundenwerte werden als Mittel aus den echten 15-Minuten-Werten berechnet. Die Optimierung bleibt 15-minütig.
 - Bei fehlendem oder fehlerhaftem Highcharts wird automatisch die Fallback-Grafik eingeblendet.
-- Der Einspeiseplan ist über „Einspeiseplan anzeigen / ausblenden“ auf- und zuklappbar.
+- Die Auswahl der Einspeisestunden und Preisfenster wird im Börsenpreis-Highchart dargestellt; eine zusätzliche Einspeiseplan-HTML-Tabelle wird nicht mehr erzeugt.
 
 
 ## Darstellung ab Version 1.3.2

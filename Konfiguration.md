@@ -225,10 +225,10 @@ Es gibt nur noch das Auswahlfeld **Preisquelle / Tarif**. Zur Auswahl stehen **E
 Die Einstellung **Preisvorschau / Diagramm (Stunden)** legt den sichtbaren Horizont fest. Sie ist von **24 bis 72 Stunden** einstellbar. Bei EPEX werden ausschließlich tatsächlich veröffentlichte Day-Ahead-Werte angezeigt; noch nicht veröffentlichte Stunden bleiben leer und werden bei einem späteren Abruf ergänzt. Die von smartENERGY gelieferten 15-Minuten-Rohwerte werden bereits vor der Tarifberechnung zu arithmetischen 60-Minuten-Mittelwerten zusammengefasst.
 
 
-## Debug-Modus (ab 1.5.7)
-Über `Debug-Ausgaben aktivieren` kann eine ausführliche Diagnose zugeschaltet werden. Protokolliert werden unter anderem Aktualisierungsläufe, Prognosequellen und empfangene Datenmengen, PV-Quellengewichtung inklusive Anzahl historischer Vergleichswerte und MAE, PV-/Verbrauchslernen, Preisabruf, Einspeiseplanung, Steuerentscheidung und AlphaESS-Befehle. Zugangsschlüssel werden nicht ins Debug geschrieben.
+## Darstellungsmodus / Debug
+Über `Darstellungsmodus` stehen `Standard`, `Erweitert` und `Debug` zur Verfügung. Standard zeigt die Kernanzeigen, Erweitert zusätzlich Provider- und PV-Kalibrierungsdiagnosen. Nur Debug aktiviert Einspeise-/Provider-Debug, zusätzliche Anbieterlinien in der PV-Grafik sowie interne Debug-Ausgaben. Zugangsschlüssel werden nicht ins Debug geschrieben.
 
-Bei aktivem Debug enthält das PV-Prognosediagramm zusätzlich je aktive Quelle eine separat über die Legende einblendbare Prognoseserie. Die Anbieterreihen sind standardmäßig ausgeblendet, damit die bisherige kombinierte Prognose übersichtlich bleibt. Beim Namen jeder Anbieterreihe wird die aktuell gelernte Gewichtung in Prozent angezeigt. Vergangene Stundenwerte stammen weiterhin aus den eingefrorenen Quellprognosen und werden nicht nachträglich geändert.
+Im Darstellungsmodus `Debug` enthält das PV-Prognosediagramm zusätzlich je aktive Quelle eine separat über die Legende einblendbare Prognoseserie. Die Anbieterreihen sind standardmäßig ausgeblendet, damit die bisherige kombinierte Prognose übersichtlich bleibt. Beim Namen jeder Anbieterreihe wird die aktuell gelernte Gewichtung in Prozent angezeigt. Vergangene Stundenwerte stammen weiterhin aus den eingefrorenen Quellprognosen und werden nicht nachträglich geändert.
 
 ## Debug-Modus
 Wird der Debug-Modus aktiviert oder deaktiviert und die Konfiguration mit **Übernehmen** gespeichert, führt das Modul sofort eine vollständige Neuberechnung aus. Alle HTMLBoxen und Grafiken werden dabei neu erzeugt. Die zusätzlichen Prognosereihen der einzelnen Anbieter werden deshalb ohne Wartezeit ein- bzw. ausgeblendet.
@@ -308,3 +308,21 @@ Der Suchlauf arbeitet in einem eigenen Hintergrund-Worker. Erkannte Ladeanteile 
 ## Aktuelle Verbrauchsreserve 1.10.61
 
 Die aktuelle Planung verwendet keine eigenständige Nachtverbrauchs-Lernfunktion mehr. Die Nachtreserve wird direkt aus dem Stunden-Lastprofil und dem konfigurierten Nachtfenster integriert. Der Wert **Sicherheitsaufschlag auf gelernte Verbrauchsprognose** ist der einzige allgemeine Verbrauchs-Sicherheitsaufschlag. Frühere Nacht-Fallback-/Nacht-Sicherheitsparameter werden aus Kompatibilitätsgründen intern toleriert, sind aber nicht mehr Teil der Oberfläche oder Berechnung.
+
+
+### Darstellungsmodus
+
+Der Darstellungsmodus steuert ausschließlich die Sichtbarkeit zusätzlicher Anzeigen und Diagnoseausgaben:
+
+- `Standard`: Kernwerte und Hauptdiagramme.
+- `Erweitert`: zusätzlich PV-Prognose-Anbieter und PV-Kalibrierungsdiagnose.
+- `Debug`: zusätzlich Einspeise-Debug, Provider-Debug, Debug-Serien in der PV-Grafik und interne Debug-Ausgaben.
+
+Die Berechnungs- und Steuerlogik ist in allen drei Modi identisch.
+
+### Konfiguration ab 1.10.67
+
+- **IP-Symcon Variablen** ist der erste Konfigurationsbereich und bündelt die externen Variablenzuordnungen.
+- **Darstellungsmodus**: Standard / Erweitert / Debug; die direkte AlphaESS-Testentladung ist nur in Debug sichtbar.
+- **Mindestpreis Einspeisung** wird in vollen 1,00 ct/kWh geführt.
+

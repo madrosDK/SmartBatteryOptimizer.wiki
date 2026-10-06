@@ -151,10 +151,10 @@ pvnode wird wie die anderen Quellen getrennt historisiert. Vollständig vergange
 Wird eine pvnode-Abfrage wegen ungültiger Authentifizierung oder ungültiger Site dreimal hintereinander von der API abgelehnt, deaktiviert das Modul die pvnode-Quelle automatisch und entfernt den Haken `pvnode verwenden` aus der gespeicherten Instanzkonfiguration. Dadurch werden keine weiteren unnötigen Fehlanfragen erzeugt. Nach Korrektur von API-Key oder Site-ID muss `pvnode verwenden` erneut angehakt und die Konfiguration übernommen werden. Rate-Limits, Netzwerkprobleme und Serverfehler werden nicht als falsche Zugangsdaten gezählt.
 
 
-## Debug-Modus (ab 1.5.7)
-Über `Debug-Ausgaben aktivieren` kann eine ausführliche Diagnose zugeschaltet werden. Protokolliert werden unter anderem Aktualisierungsläufe, Prognosequellen und empfangene Datenmengen, PV-Quellengewichtung inklusive Anzahl historischer Vergleichswerte und MAE, PV-/Verbrauchslernen, Preisabruf, Einspeiseplanung, Steuerentscheidung und AlphaESS-Befehle. Zugangsschlüssel werden nicht ins Debug geschrieben.
+## Darstellungsmodus / Debug
+Über `Darstellungsmodus` stehen `Standard`, `Erweitert` und `Debug` zur Verfügung. Standard zeigt die Kernanzeigen, Erweitert zusätzlich Provider- und PV-Kalibrierungsdiagnosen. Nur Debug aktiviert Einspeise-/Provider-Debug, zusätzliche Anbieterlinien in der PV-Grafik sowie interne Debug-Ausgaben. Zugangsschlüssel werden nicht ins Debug geschrieben.
 
-Bei aktivem Debug enthält das PV-Prognosediagramm zusätzlich je aktive Quelle eine separat über die Legende einblendbare Prognoseserie. Die Anbieterreihen sind standardmäßig ausgeblendet, damit die bisherige kombinierte Prognose übersichtlich bleibt. Beim Namen jeder Anbieterreihe wird die aktuell gelernte Gewichtung in Prozent angezeigt. Vergangene Stundenwerte stammen weiterhin aus den eingefrorenen Quellprognosen und werden nicht nachträglich geändert.
+Im Darstellungsmodus `Debug` enthält das PV-Prognosediagramm zusätzlich je aktive Quelle eine separat über die Legende einblendbare Prognoseserie. Die Anbieterreihen sind standardmäßig ausgeblendet, damit die bisherige kombinierte Prognose übersichtlich bleibt. Beim Namen jeder Anbieterreihe wird die aktuell gelernte Gewichtung in Prozent angezeigt. Vergangene Stundenwerte stammen weiterhin aus den eingefrorenen Quellprognosen und werden nicht nachträglich geändert.
 
 ## Sichtbarkeit der Debug-Prognoselinien
 Die zuletzt über die Highcharts-Legende gewählte Sichtbarkeit von Open-Meteo, Forecast.Solar und pvnode wird im Browser gespeichert und nach Aktualisierung oder Neuaufbau wiederhergestellt.
